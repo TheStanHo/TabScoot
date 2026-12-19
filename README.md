@@ -32,3 +32,7 @@ a device scale factor of 2. When replacing images, update the preview version in
 Serve this directory locally with a static server such as `python -m http.server 8000 --bind 127.0.0.1`. Check both pages on desktop and mobile, including the theme preference, reduced motion, sample tab restoration and every tour preview. Verify all installation links point to [Tab Scoot on the Chrome Web Store](https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm).
 
 After publishing through GitHub Pages, check the homepage and policy at the custom domain.
+Run `node --test tests/https.live.mjs` to check public HTTP redirects and HTTPS responses.
+This optional check uses the network. The regular `npm test` suite checks the local sitemap,
+crawler instructions, canonical links, social cards, structured data and internal links offline.
+When adding a page, include its canonical URL in `sitemap.xml` and extend the page checks.
