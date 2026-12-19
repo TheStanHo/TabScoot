@@ -669,6 +669,12 @@ h2.title,
   width: 48px;
   margin-bottom: 12px;
 }
+.guide-link {
+  display: inline-block;
+  margin-top: 32px;
+  line-height: 1.6;
+}
+.guide-link,
 .privacy a,
 .policy a {
   color: var(--green);
@@ -775,6 +781,42 @@ footer a:hover {
 }
 .policy code {
   font-size: 0.91em;
+}
+.guide .choices {
+  clear: both;
+  padding: 20px 24px 20px 44px;
+  background: var(--mint);
+  border-radius: 18px;
+}
+.guide li {
+  margin: 6px 0;
+  color: var(--body);
+}
+.guide figure {
+  width: min(100%, 340px);
+  margin: 0 auto 24px;
+}
+.guide figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+}
+.guide figcaption {
+  margin-top: 10px;
+  font-size: 15px;
+  color: var(--body);
+}
+@media (min-width: 800px) {
+  .guide figure {
+    float: right;
+    width: 40%;
+    margin-left: 36px;
+  }
+  .guide #questions {
+    clear: both;
+  }
 }
 .back {
   display: inline-block;

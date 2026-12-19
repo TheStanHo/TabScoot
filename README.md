@@ -3,6 +3,7 @@
 GitHub Pages serves this site from the repository root. Keep `CNAME` (tabscoot.stanho.dev) and `.nojekyll` in place. The site uses static HTML, CSS, JavaScript and local images. No build or backend is required.
 
 - [Homepage](https://tabscoot.stanho.dev/) uses sample tabs for the demo. It never reads the visitor’s tabs.
+- [Saving guide](guides/how-to-save-chrome-tabs/index.html) compares bookmarks, Chrome groups and Tab Scoot. Serve from the site root and use the trailing slash in guide URLs.
 - [Privacy policy](https://tabscoot.stanho.dev/privacy.html) is the URL registered with the Chrome Web Store. Keep this path stable and review the wording against extension behaviour and store disclosures before each release.
 - `theme.js` applies the system theme before rendering. A manual override is stored locally under `tabscoot-theme`. The tour preview switch only changes the screenshot.
 - `assets/tour/` contains light and dark captures from a test profile. Keep both versions of each screen in sync with the `data-screen` values in `index.html`. Use only sample data in screenshots.
@@ -25,13 +26,13 @@ reduced motion and the 30-second Undo window. GitHub Actions runs these checks o
 
 The 1.2.0 tour uses sample Kyoto travel pages. Capture the popup at 384 × 552 CSS pixels with
 a device scale factor of 2. When replacing images, update the preview version in `index.html`,
-`site.js` and the tour test. Refresh the stylesheet and script cache keys on both pages.
+`site.js` and the tour test. Refresh the stylesheet and script cache keys on all pages.
 
 ## Preview and release
 
-Serve this directory locally with a static server such as `python -m http.server 8000 --bind 127.0.0.1`. Check both pages on desktop and mobile, including the theme preference, reduced motion, sample tab restoration and every tour preview. Verify all installation links point to [Tab Scoot on the Chrome Web Store](https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm).
+Serve this directory locally with a static server such as `python -m http.server 8000 --bind 127.0.0.1`. Check all pages on desktop and mobile, including the theme preference, reduced motion, sample tab restoration and every tour preview. Verify all installation links point to [Tab Scoot on the Chrome Web Store](https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm).
 
-After publishing through GitHub Pages, check the homepage and policy at the custom domain.
+After publishing through GitHub Pages, check the homepage, guide and policy at the custom domain.
 Run `node --test tests/https.live.mjs` to check public HTTP redirects and HTTPS responses.
 This optional check uses the network. The regular `npm test` suite checks the local sitemap,
 crawler instructions, canonical links, social cards, structured data and internal links offline.
