@@ -27,107 +27,51 @@
 
     <main id="policy-main" class="wrap">
       <article class="policy">
-        <h1>Tab Scoot — Privacy policy</h1>
-        <p class="meta">
-          For Chrome Web Store transparency, this matches how Tab Scoot behaves. Official policy references:
-          <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">User Data FAQ</a>,
-          <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use</a>.
-          Keep this page aligned with your <strong>Data usage</strong> answers and the installed extension.
-        </p>
+        <h1>Tab Scoot privacy policy</h1>
 
-        <h2>Summary</h2>
-        <p>
-          Tab Scoot <strong>does not transmit</strong> your browsing data to servers run by this project. There is
-          <strong>no tracking, no analytics, and no ads</strong> in the shipped extension, and <strong>no account</strong>.
-        </p>
-        <p>
-          Like other tab managers, Tab Scoot <strong>can read each tab’s title and URL</strong> through Chrome’s APIs so
-          it can list tabs, set-aside, save groups, search the palette, and optionally discard background tabs. It
-          <strong>does not read or upload the contents inside web pages</strong> (article text, forms, images, etc.).
-        </p>
+        <p class="meta">Last updated 18 December 2026</p>
 
-        <h2>What is stored on your device</h2>
-        <p>
-          With <code>chrome.storage.local</code>, Tab Scoot may save: <strong>tab URLs and titles</strong> for your
-          set-aside stash and saved groups, <strong>names you give groups</strong>, and <strong>preferences</strong>
-          (e.g. optional memory saver). Data stays in your browser profile until you delete it, restore the stash, or
-          uninstall the extension.
-        </p>
+        <p>Tab Scoot helps you organise, search, set aside and restore Chrome tabs. It processes your tab information on your device. We receive no copy of your browsing data. The extension has no account system, advertising, analytics or tracking.</p>
 
-        <h2>Permissions (why they exist)</h2>
+        <h2>Web history and tab management</h2>
+
+        <p><strong>Web history</strong> is the Chrome Web Store category for the URLs and page titles Tab Scoot uses. These can contain personal information, including search terms in a URL. Tab Scoot reads open tabs to show search results, switch tabs and save the tabs you choose. It uses tab and window identifiers, tab positions and pinned status to manage and restore tabs.</p>
+
+        <p>The Recently closed section reads entries from Chrome so you can reopen a tab or window. Tab Scoot does not keep a separate archive of Chrome’s browsing history.</p>
+
+        <p>If you enable memory saver, Tab Scoot checks background tabs across your windows every five minutes. It uses the time Chrome reports that you last accessed a tab and checks whether the tab is active, pinned, playing audio or already unloaded. Turning memory saver off stops these checks.</p>
+
+        <h2>What stays on your device</h2>
+
+        <p><strong>Saved groups and set-aside tabs.</strong> Tab Scoot stores URLs, titles, tab positions and pinned status in <code>chrome.storage.local</code>, along with group names, identifiers and creation times. Opening a saved group leaves it available until you delete it. Restoring set-aside tabs removes the restored entries from the list. If a restore fails partway through, the remaining entries stay available for another attempt.</p>
+
+        <p><strong>Settings and restore progress.</strong> Tab Scoot stores memory saver preferences and shortcut assignments locally. Starting with version 1.0.14, an interrupted saved-group restore can also leave a window identifier, group identifier and retry position in <code>chrome.storage.session</code>. This temporary record clears when the restore succeeds in that window or the browser session ends.</p>
+
+        <p><strong>Search and shortcuts.</strong> A bundled script on HTTP and HTTPS pages recognises the palette shortcut and displays the search box. Tab Scoot processes search text locally without saving a search history. It does not log keystrokes or collect page text, images or form contents.</p>
+
+        <h2>Chrome permissions</h2>
+
         <table>
-          <thead>
-            <tr>
-              <th>Permission</th>
-              <th>Use</th>
-            </tr>
-          </thead>
+          <thead><tr><th>Permission</th><th>How Tab Scoot uses it</th></tr></thead>
           <tbody>
-            <tr>
-              <td><code>tabs</code></td>
-              <td>List/switch/create/close tabs; optional discard. Uses <strong>title + URL</strong> of tabs — not page body content.</td>
-            </tr>
-            <tr>
-              <td><code>storage</code></td>
-              <td>Save stash, groups, and preferences locally.</td>
-            </tr>
-            <tr>
-              <td><code>sessions</code></td>
-              <td>Show and restore Chrome’s <strong>recently closed</strong> list in the popup.</td>
-            </tr>
-            <tr>
-              <td><code>alarms</code></td>
-              <td>Optional auto-suspend only; cleared when that feature is off.</td>
-            </tr>
-            <tr>
-              <td><code>activeTab</code>, <code>scripting</code></td>
-              <td>Load the command palette on http/https after a <strong>keyboard shortcut</strong> (bundled script only; not remote code).</td>
-            </tr>
-            <tr>
-              <td>Content scripts (<code>http(s)://*/*</code>)</td>
-              <td>Inject palette UI on normal websites; same “title/URL in extension UI” idea — no scraping site content for upload.</td>
-            </tr>
+            <tr><td><code>tabs</code></td><td>Read tab URLs and titles, switch tabs, close and reopen tabs, and unload eligible idle tabs.</td></tr>
+            <tr><td><code>storage</code></td><td>Keep groups, set-aside tabs, settings and temporary restore progress on your device.</td></tr>
+            <tr><td><code>sessions</code></td><td>Show Chrome’s recently closed tabs and windows and restore the entry you select.</td></tr>
+            <tr><td><code>alarms</code></td><td>Schedule checks while memory saver is enabled.</td></tr>
+            <tr><td><code>activeTab</code> and <code>scripting</code></td><td>Temporarily access the active page to load the bundled palette when you use the shortcut and the page script is unavailable.</td></tr>
+            <tr><td>Site access on <code>http://*/*</code> and <code>https://*/*</code></td><td>Run the shortcut listener and search overlay on supported websites.</td></tr>
           </tbody>
         </table>
-        <p>
-          Palette search runs <strong>locally</strong> (e.g. fuse.js). Your search text is not sent to us.
-        </p>
 
-        <h2>Sharing</h2>
-        <p>
-          We <strong>do not sell</strong> your data. We do <strong>not</strong> send tab lists or stash contents to a
-          Tab Scoot backend — this build has none. Using Chrome and the Web Store is covered by
-          <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.
-        </p>
+        <h2>Sharing and limited use</h2>
 
-        <h2>Limited use (Chrome Web Store)</h2>
-        <p>
-          Sensitive data accessed via permissions is used <strong>only</strong> for tab management (set-aside, saved
-          groups, palette, recently closed, optional discard). We do <strong>not</strong> use it for ads, unrelated
-          transfers, credit decisions, or routine human review of your tabs. That use is <strong>the same purpose</strong>
-          described in the store listing and the extension UI, so it stays within typical
-          <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use</a> expectations.
-        </p>
+        <p>Tab Scoot’s use of information received from Chrome APIs follows the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including its <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use requirements</a>. We use this information only for the tab management features described above. We do not sell your data, share it with third parties for their own use, or use or transfer it for advertising, creditworthiness, lending or unrelated purposes. We have no access to review your tabs.</p>
 
-        <h2>Your control</h2>
-        <p>
-          Delete saved groups or restore the stash from the popup. Uninstall Tab Scoot or clear extension data in
-          Chrome to remove stored data for this profile (per Chrome’s behavior).
-        </p>
+        <p>When you reopen a tab, Chrome contacts the destination website as it normally would. That site receives the request. Chrome and the Chrome Web Store are covered by <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
 
-        <h2>EU / UK readers (short)</h2>
-        <p>
-          URLs and titles can be personal data; processing is <strong>on-device</strong> in Chrome. There are
-          <strong>no transfers to project servers</strong> in this build. Organizations with compliance obligations
-          should map this to their own process.
-        </p>
+        <h2>How to remove your data</h2>
 
-        <h2>Changes</h2>
-        <p>
-          If Tab Scoot adds analytics, cloud sync, accounts, or remote code, update this page and the Chrome Web Store
-          disclosures together.
-        </p>
-        <p class="meta">Last revised when you ship meaningful product or data-practice changes.</p>
+        <p>Use the popup to delete saved groups or restore set-aside tabs. Uninstalling Tab Scoot removes its stored data from that Chrome profile. Chrome manages its own history and recently closed entries separately. Removing a group or uninstalling Tab Scoot does not erase Chrome’s history.</p>
       </article>
 
       <footer class="site wrap">
