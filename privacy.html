@@ -175,6 +175,13 @@
           page text, images or form contents.
         </p>
 
+        <p>
+          <strong>Embedded frames (version 1.2.1 and later).</strong> The search shortcut also works
+          in supported embedded frames, such as a text editor inside a web page. When you press the
+          shortcut, the frame sends Tab Scoot only a request to open search.
+          The main page displays the search box and results.
+        </p>
+
         <h2>Chrome permissions</h2>
 
         <table>
@@ -220,7 +227,10 @@
             </tr>
             <tr>
               <td>Site access on <code>http://*/*</code> and <code>https://*/*</code></td>
-              <td>Run the shortcut listener and search overlay on supported websites.</td>
+              <td>
+                Recognise the search shortcut on supported websites and, from version 1.2.1, in
+                embedded frames. Show the search overlay only on the main page.
+              </td>
             </tr>
           </tbody>
         </table>
