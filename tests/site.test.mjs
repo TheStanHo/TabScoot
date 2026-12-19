@@ -4,6 +4,13 @@ import { chromium } from "playwright-core";
 import { readFile, readdir } from "node:fs/promises";
 
 const base = "https://tabscoot.test/";
+const guide = "guides/how-to-save-chrome-tabs/";
+const pages = new Map([
+  ["", /Chrome tab manager/i],
+  ["privacy.html", /privacy policy/i],
+  [guide, /how to save Chrome tabs for later/i],
+]);
+const pageFile = path => !path || path.endsWith("/") ? path + "index.html" : path;
 const store = "https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm";
 let browser;
 before(async () => {
@@ -20,8 +27,8 @@ async function visit(t, width = 1280, colorScheme = "light", javaScriptEnabled =
   // Serve the checkout at an isolated origin. Never contact the live site or store.
   await page.route("**/*", async route => {
     const url = new URL(route.request().url());
-    const file = url.pathname.slice(1) || "index.html";
-    if (url.origin + "/" !== base || !/^(assets\/[\w./-]+|[\w.-]+)$/.test(file)) {
+    const file = pageFile(url.pathname.slice(1));
+    if (url.origin + "/" !== base || !/^((assets|guides)\/[\w./-]+|[\w.-]+)$/.test(file)) {
       errors.push(url.href);
       return route.abort();
     }
@@ -54,13 +61,16 @@ test("Crawler instructions and sitemap cover every public HTML page once", async
     return Array.from(doc.querySelectorAll("urlset > url > loc"), el => el.textContent);
   }, xml);
   const files = (await readdir(".")).filter(name => name.endsWith(".html"));
-  assert.deepEqual(urls.sort(), files.map(name => origin + (name === "index.html" ? "" : name)).sort());
+  const guides = await readdir("guides", { recursive: true });
+  files.push(...guides.filter(name => name.endsWith(".html")).map(name => "guides/" + name.replaceAll("\\", "/")));
+  assert.deepEqual(files.sort(), [...pages.keys()].map(pageFile).sort());
+  assert.deepEqual(urls.sort(), [...pages.keys()].map(path => origin + path).sort());
 });
 
 test("Public HTML exposes search metadata, working anchors and install links without JavaScript", async t => {
   const page = await visit(t, 390, "light", false);
   const descriptions = new Set();
-  for (const path of ["", "privacy.html"]) {
+  for (const [path, title] of pages) {
     if (path) await page.goto(base + path);
     const head = page.locator("head");
     const meta = key => head.locator(`meta[name="${key}"],meta[property="${key}"]`).getAttribute("content");
@@ -72,7 +82,7 @@ test("Public HTML exposes search metadata, working anchors and install links wit
     assert(description.trim());
     descriptions.add(description);
     assert((await meta("og:description")).trim());
-    assert.match(await page.title(), path ? /privacy policy/i : /Chrome tab manager/i);
+    assert.match(await page.title(), title);
     assert.match(await meta("og:title"), /Tab Scoot/);
     const image = new URL(await meta("og:image"));
     assert.equal(image.origin + "/", origin);
@@ -86,13 +96,15 @@ test("Public HTML exposes search metadata, working anchors and install links wit
     assert(links.includes(store));
     for (const href of links.filter(url => url.startsWith(base))) {
       const { pathname, hash } = new URL(href);
-      assert(["/", "/privacy.html"].includes(pathname), href);
+      assert(pages.has(pathname.slice(1)), href);
       if (hash) {
-        const target = pathname === "/" ? "index.html" : "privacy.html";
+        const target = pageFile(pathname.slice(1));
         assert((await readFile(target, "utf8")).includes('id="' + hash.slice(1) + '"'), href);
       }
     }
     if (!path) {
+      assert(links.includes(base + guide));
+      assert.match(await page.locator("#demo h2").innerText(), /set tabs aside in Chrome/i);
       assert.match(await page.locator(".intro .lead").innerText(), /Chrome tab manager/i);
       const schema = JSON.parse(await head.locator('script[type="application/ld+json"]').textContent());
       assert.equal(schema["@context"], "https://schema.org");
@@ -101,8 +113,40 @@ test("Public HTML exposes search metadata, working anchors and install links wit
       assert.equal(schema.url, origin);
     }
   }
-  assert.equal(descriptions.size, 2);
+  assert.equal(descriptions.size, pages.size);
 });
+
+for (const width of [320, 390, 821, 1280]) {
+  test("Read the saving guide and return to the working demo at " + width + "px", async t => {
+    const page = await visit(t, width);
+    const link = page.locator('#demo a[href="/' + guide + '"]');
+    assert.equal(await link.count(), 1);
+    await link.press("Enter");
+    await page.waitForURL(base + guide);
+    const article = page.locator("article");
+    const copy = await article.innerText();
+    for (const phrase of ["Ctrl + Shift + D", "Command + Shift + D", "tab group", "Save as group", "History", "restart"]) {
+      assert(copy.includes(phrase), phrase);
+    }
+    assert.equal(await page.locator("a.cta").getAttribute("href"), store);
+    await page.locator("#mode").click();
+    await page.locator("html.night").waitFor();
+    const preview = article.locator("figure img");
+    await preview.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => {
+      const img = document.querySelector("article figure img");
+      return img.complete && img.naturalWidth > 0;
+    });
+    assert(await preview.evaluate(img =>
+      img.naturalWidth === Number(img.getAttribute("width")) &&
+      img.naturalHeight === Number(img.getAttribute("height"))));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await article.locator('a[href="/#demo"]').click();
+    await page.waitForURL(base + "#demo");
+    await page.locator("#sample-action").click();
+    assert.equal(await page.locator("#sample-action").innerText(), "Restore 6 tabs");
+  });
+}
 
 for (const width of [320, 390, 821, 1280]) {
   test("Release notes, keyboard help, privacy and installation links at " + width + "px", async t => {
