@@ -7,7 +7,7 @@ let previewTheme;
 
 function showPreview() {
   if (!shot) return;
-  shot.src = "assets/tour/" + selected.dataset.screen + "-" + previewTheme + ".png";
+  shot.src = "assets/tour/" + selected.dataset.screen + "-" + previewTheme + ".png?v=1.2.0";
   shot.alt = "Tab Scoot in " + previewTheme + " mode — " + selected.querySelector("span").textContent;
   for (const button of previews)
     button.setAttribute("aria-pressed", button.dataset.theme === previewTheme);
@@ -48,11 +48,34 @@ for (const button of screens)
     }
     showPreview();
   });
-const sample = document.querySelector(".mini button");
-sample?.addEventListener("click", () => {
-  const tidy = document.querySelector(".tabbar").classList.toggle("tidy");
-  document.querySelector(".mini p").textContent = tidy
-    ? "6 tabs saved. Kyoto notes stays open."
-    : "7 tabs open. Keep Kyoto notes here.";
-  sample.textContent = tidy ? "Restore 6 tabs" : "Set aside 6 tabs";
-});
+const sample = document.querySelector("#sample-action");
+if (sample) {
+  const remove = document.querySelector("#sample-delete");
+  const status = document.querySelector(".mini [role=status]");
+  const states = {
+    open: [status.textContent, sample.textContent],
+    saved: ["6 tabs saved. Kyoto notes stays open.", "Restore 6 tabs"],
+    deleted: ["Session deleted. Undo within 30 seconds.", "Undo"],
+    expired: ["Undo expired. Kyoto notes is still open.", "Restart demo"],
+  };
+  let state = "open";
+  let expires;
+  let timer;
+  function render(next) {
+    clearTimeout(timer);
+    state = next;
+    document.querySelector(".tabbar").classList.toggle("tidy", state !== "open");
+    remove.hidden = state !== "saved";
+    [status.textContent, sample.textContent] = states[state];
+  }
+  remove.addEventListener("click", () => {
+    expires = Date.now() + 30000;
+    render("deleted");
+    timer = setTimeout(() => render("expired"), 30000);
+    sample.focus({ preventScroll: true });
+  });
+  sample.addEventListener("click", () => {
+    if (state === "deleted") render(Date.now() < expires ? "saved" : "expired");
+    else render(state === "open" ? "saved" : "open");
+  });
+}
