@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -18,179 +18,516 @@
       content="Calmer tabs in Chrome: set-aside, saved groups, palette search, optional discard — local only."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="assets/promo/marquee-1400x560.png" />
+    <meta property="og:image" content="https://tabscoot.stanho.dev/assets/promo/marquee-1400x560.png" />
+
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css" />
+    <script defer src="site.js"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site">
-      <div class="inner">
-        <a class="logo" href="./">Tab Scoot</a>
-        <nav class="site-nav" aria-label="Primary">
-          <a href="#features">Features</a>
-          <a href="#screenshots">Screenshots</a>
-          <a href="#privacy">Privacy</a>
-          <a href="./privacy.html">Privacy policy</a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="main">
-      <section class="hero wrap">
-        <div class="hero-inner">
-          <h1>Clear your tabs. Keep your place.</h1>
-          <p class="lead">
-            Tab Scoot helps you tidy Chrome with <strong>set-aside mode</strong>, <strong>saved tab groups</strong>, a
-            <strong>fuzzy search palette</strong>, <strong>recently closed</strong>, and an optional
-            <strong>memory saver</strong> — with <strong>no account</strong> and data that stays on your device.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/dogcmijabanficaningapbahnikikemm?utm_source=item-share-cb" rel="noopener noreferrer"
-              >Get from Chrome Web Store</a
+    <header>
+      <a href="./" class="brand"><img src="assets/mark.svg" alt="" />Tab Scoot</a>
+      <nav aria-label="Primary">
+        <a href="./#demo">Demo</a><a href="./#features">Features</a><a href="privacy.html">Privacy</a
+        ><button id="mode" aria-label="Switch theme">
+          <span class="day"
+            ><svg
+              focusable="false"
+              width="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
             >
-            <a class="btn btn-secondary" href="./privacy.html">Read privacy policy</a>
+              <path d="M21 14A9 9 0 0 1 10 3 9.2 9.2 0 1 0 21 14Z" /></svg></span
+          ><span class="stars"
+            ><svg
+              focusable="false"
+              width="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+              /></svg
+          ></span></button
+        ><a
+          href="https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm"
+          class="cta small"
+          target="_blank"
+          rel="noopener"
+          ><svg
+            focusable="false"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="12" cy="12" r="10.5" />
+            <circle cx="12" cy="12" r="4.4" />
+            <path d="M12 7.6h9.5M8.3 14.3 3.6 6m12.2 8-4.6 8.5" /></svg
+          >Add to Chrome</a
+        >
+      </nav>
+    </header>
+    <main id="main">
+      <section class="intro">
+        <svg
+          focusable="false"
+          aria-hidden="true"
+          class="ride"
+          viewBox="0 0 1280 710"
+          fill="none"
+          preserveAspectRatio="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <g id="pine">
+              <path d="M0 0L-12 26h6L-20 48h8l-13 23h50L12 48h8L6 26h6Z" />
+              <path stroke="currentColor" stroke-width="5" d="M0 67v15" />
+            </g>
+            <g id="cloud" fill="#fffefa" stroke="#b4d6be" stroke-width="2">
+              <path d="M0 36Q1 20 25 22C33-9 72-11 84 18Q109 15 115 36Z" />
+            </g>
+          </defs>
+          <g class="stars">
+            <circle cx="1001" cy="336" r="178" fill="#24405b" />
+            <path fill="#ffedba" d="M1026 173a62 62 0 1 0 65 83 63 63 0 0 1-65-83Z" />
+            <circle cx="670" cy="92" r="1" fill="#fff1be" />
+            <circle cx="849" cy="151" r="1.5" fill="#fff1be" />
+            <circle cx="1028" cy="210" r="2" fill="#fff1be" />
+            <circle cx="1207" cy="269" r="1" fill="#fff1be" />
+            <circle cx="785" cy="138" r="1.5" fill="#fff1be" />
+            <circle cx="964" cy="197" r="2" fill="#fff1be" />
+            <circle cx="1143" cy="256" r="1" fill="#fff1be" />
+            <circle cx="721" cy="125" r="1.5" fill="#fff1be" />
+            <circle cx="900" cy="184" r="2" fill="#fff1be" />
+            <circle cx="1079" cy="243" r="1" fill="#fff1be" />
+            <circle cx="1258" cy="112" r="1.5" fill="#fff1be" />
+            <circle cx="836" cy="171" r="2" fill="#fff1be" />
+            <circle cx="1015" cy="230" r="1" fill="#fff1be" />
+            <circle cx="1194" cy="99" r="1.5" fill="#fff1be" />
+            <circle cx="772" cy="158" r="2" fill="#fff1be" />
+            <circle cx="951" cy="217" r="1" fill="#fff1be" />
+            <circle cx="1130" cy="276" r="1.5" fill="#fff1be" />
+            <circle cx="708" cy="145" r="2" fill="#fff1be" />
+            <circle cx="887" cy="204" r="1" fill="#fff1be" />
+            <circle cx="1066" cy="263" r="1.5" fill="#fff1be" />
+            <circle cx="1245" cy="132" r="2" fill="#fff1be" />
+            <circle cx="823" cy="191" r="1" fill="#fff1be" />
+            <circle cx="1002" cy="250" r="1.5" fill="#fff1be" />
+            <circle cx="1181" cy="119" r="2" fill="#fff1be" />
+            <circle cx="759" cy="178" r="1" fill="#fff1be" />
+            <circle cx="938" cy="237" r="1.5" fill="#fff1be" />
+            <circle cx="1117" cy="106" r="2" fill="#fff1be" />
+            <circle cx="695" cy="165" r="1" fill="#fff1be" />
+            <circle cx="874" cy="224" r="1.5" fill="#fff1be" />
+            <circle cx="1053" cy="93" r="2" fill="#fff1be" />
+            <circle cx="1232" cy="152" r="1" fill="#fff1be" />
+            <circle cx="810" cy="211" r="1.5" fill="#fff1be" />
+            <circle cx="989" cy="270" r="2" fill="#fff1be" />
+            <circle cx="1168" cy="139" r="1" fill="#fff1be" />
+            <circle cx="746" cy="198" r="1.5" fill="#fff1be" />
+            <circle cx="925" cy="257" r="2" fill="#fff1be" />
+            <circle cx="1104" cy="126" r="1" fill="#fff1be" />
+            <circle cx="682" cy="185" r="1.5" fill="#fff1be" />
+            <circle cx="861" cy="244" r="2" fill="#fff1be" />
+            <circle cx="1040" cy="113" r="1" fill="#fff1be" />
+            <circle cx="1219" cy="172" r="1.5" fill="#fff1be" />
+            <circle cx="797" cy="231" r="2" fill="#fff1be" />
+            <circle cx="976" cy="100" r="1" fill="#fff1be" />
+            <circle cx="1155" cy="159" r="1.5" fill="#fff1be" />
+            <circle cx="733" cy="218" r="2" fill="#fff1be" />
+            <path
+              fill="#ffe895"
+              d="M787 186l4 14 13 4-13 4-4 14-4-14-13-4 13-4zm398 10l4 14 13 4-13 4-4 14-4-14-13-4 13-4zm-168 61l3 10 10 3-10 3-3 10-3-10-10-3 10-3z"
+            />
+          </g>
+          <g class="day">
+            <circle cx="1001" cy="336" r="178" fill="#ffce74" />
+            <use class="cloud" href="#cloud" transform="translate(736 183) scale(1.02)" />
+            <use class="cloud" href="#cloud" transform="translate(1093 248) scale(1.15)" />
+            <path
+              d="M923 198q12-1 16 10 4-12 17-14m-59 35q8 0 12 8 2-9 13-10m57-46q7 0 10 7 4-9 11-9"
+              stroke="#163930"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+          </g>
+          <path fill="#b5e3ce" d="M520 580Q745 261 853 319T1107 360 Q1204 328 1280 259V710H444Z" />
+          <path
+            fill="#80c9ac"
+            d="M545 598Q712 393 805 419T978 390Q1045 338 1150 360T1280 406V710H530Z"
+          />
+          <path
+            fill="#389f82"
+            d="M0 585Q127 558 298 601T600 544Q699 465 790 469T1001 435Q1152 328 1280 375V710H0Z"
+          />
+          <g fill="#389f82" color="#389f82">
+            <use href="#pine" transform="translate(1154 307) scale(.75)" />
+            <use href="#pine" transform="translate(1199 286) scale(.98)" />
+            <use href="#pine" transform="translate(1236 316) scale(.8)" />
+          </g>
+          <path
+            d="M0 611Q183 575 364 611Q589 645 696 506Q851 412 1028 491Q1173 470 1280 418V710H0Z"
+            fill="#08705e"
+          />
+          <g fill="#08705e" color="#08705e">
+            <use href="#pine" transform="translate(690 397) scale(1.6)" />
+            <use href="#pine" transform="translate(634 461) scale(1.16)" />
+            <use href="#pine" transform="translate(742 435) scale(.84)" />
+          </g>
+          <path d="M1280 484Q1080 555 825 535T420 639Q144 710 0 648V710H1280Z" fill="#a7e6ac" />
+          <path
+            d="M1280 508Q1118 552 880 546T415 679Q199 726 0 680V710H507C686 586 932 684 1280 563Z"
+            fill="#fff2c5"
+            stroke="#183b38"
+            stroke-width="3"
+          />
+          <path
+            d="M1280 537C960 631 754 503 482 695"
+            stroke="#dda755"
+            stroke-width="5"
+            stroke-dasharray="47 36"
+          />
+          <path d="M0 619Q131 594 309 660T491 710H0Z M648 710Q1039 671 1280 583V710Z" fill="#134f46" />
+          <g fill="#134f46" color="#134f46">
+            <use href="#pine" transform="translate(1250 360) scale(2.4)" />
+            <use href="#pine" transform="translate(35 544) scale(1.3)" />
+            <use href="#pine" transform="translate(92 569) scale(.9)" />
+          </g>
+          <g stroke="#76ca9f" stroke-width="3" stroke-linecap="round">
+            <path
+              d="M107 660l-8-13m14 13 2-17m5 17 9-11m1100 16-6-16m14 16 3-24m3 25 10-12m-221 42-6-13m14 12 4-16"
+            />
+          </g>
+          <g fill="#ffe589">
+            <circle cx="194" cy="652" r="4" />
+            <circle cx="210" cy="665" r="4" />
+            <circle cx="180" cy="669" r="3" />
+            <circle cx="1151" cy="673" r="5" />
+            <circle cx="1169" cy="676" r="3" />
+            <circle cx="1159" cy="661" r="3" />
+          </g>
+          <image
+            class="scooter"
+            href="assets/scoot.svg"
+            x="678"
+            y="262"
+            width="526"
+            height="350"
+            transform="rotate(-3 935 525)"
+          />
+        </svg>
+        <div class="inner hero">
+          <h1>Clear your tabs.<br /><em>Keep your place.</em></h1>
+          <p class="lead">
+            Set aside the tabs you don’t need right now. Bring them back when you’re ready, one page or a
+            whole session at a time.
+          </p>
+          <div class="links">
+            <a
+              href="https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm"
+              class="cta"
+              target="_blank"
+              rel="noopener"
+              ><svg
+                focusable="false"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <circle cx="12" cy="12" r="10.5" />
+                <circle cx="12" cy="12" r="4.4" />
+                <path d="M12 7.6h9.5M8.3 14.3 3.6 6m12.2 8-4.6 8.5" /></svg
+              >Add to Chrome</a
+            ><a href="#demo"
+              >Try the demo
+              <svg
+                focusable="false"
+                width="21"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+            ></a>
           </div>
         </div>
-        <figure class="hero-marquee" role="presentation">
-          <img
-            src="assets/promo/marquee-1400x560.png"
-            width="1400"
-            height="560"
-            alt="Scoot rides a mint scooter beside the words “Room to focus.”"
-          />
-        </figure>
-
-      </section>
-
-      <section class="block wrap" id="features" aria-labelledby="features-heading">
-        <h2 id="features-heading">What Tab Scoot does</h2>
-        <p class="section-intro">
-          Clear a busy window, find a tab or pick up a previous session from the Chrome toolbar.
-        </p>
-        <div class="feature-grid">
-          <article class="feature-card">
-            <h3>Session history</h3>
-            <p>Keep your current and pinned tabs open. Reopen a single page or an entire session later.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Saved groups</h3>
-            <p>Name a snapshot of this window’s tabs and restore it later from the popup.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Command palette</h3>
-            <p>Fuzzy search across open tabs and saved groups. Assign shortcuts under chrome://extensions/shortcuts.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Recently closed</h3>
-            <p>Uses Chrome’s own recently closed list — restore in one click from the popup.</p>
-          </article>
-          <article class="feature-card">
-            <h3>Optional memory saver</h3>
-            <p>When enabled, discards eligible background http/https tabs to reduce RAM (Chrome discard — click to reload).</p>
-          </article>
-          <article class="feature-card">
-            <h3>Local by design</h3>
-            <p>Your sessions, saved groups and preferences stay in your Chrome profile on this device.</p>
-          </article>
+        <div class="bottom">
+          <div>
+            <svg
+              focusable="false"
+              width="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 10V8a6 6 0 0 1 12 0v2M4 10h16v11H4zM12 14v3" /></svg
+            >Stored on your device
+          </div>
+          <div>
+            <svg
+              focusable="false"
+              width="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6zM8 12l3 3 5-6" /></svg
+            >No account needed
+          </div>
         </div>
       </section>
-
-      <section class="block wrap" id="screenshots" aria-labelledby="shots-heading">
-        <h2 id="shots-heading">Screenshots</h2>
-        <p class="section-intro">
-          Choose light or dark mode, or let Tab Scoot follow your system.
-        </p>
-        <div class="shot-grid">
-          <figure class="shot-card">
-            <img
-              src="assets/screenshots/01-popup-overview.png"
-              alt="Light popup with tab count, last session and saved groups"
-              width="1280"
-              height="800"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Popup overview</strong>
-              <span>Check how many tabs will stay open before setting the others aside.</span>
-            </figcaption>
-          </figure>
-          <figure class="shot-card">
-            <img
-              src="assets/screenshots/02-set-aside-mode.png"
-              alt="Session history with controls to open a tab or restore a session"
-              width="1280"
-              height="800"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Session history</strong>
-              <span>Reopen a single tab, restore a session or save it as a group.</span>
-            </figcaption>
-          </figure>
-          <figure class="shot-card">
-            <img
-              src="assets/screenshots/03-saved-groups.png"
-              alt="Tab Scoot saved tab groups list in the popup"
-              width="1280"
-              height="800"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Saved groups</strong>
-              <span>Open or remove named groups you’ve saved from the window.</span>
-            </figcaption>
-          </figure>
-          <figure class="shot-card">
-            <img
-              src="assets/screenshots/04-command-palette-search.png"
-              alt="Tab Scoot command palette with search results"
-              width="1280"
-              height="800"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Command palette</strong>
-              <span>Search tabs and groups; press Enter to jump.</span>
-            </figcaption>
-          </figure>
-          <figure class="shot-card" style="grid-column: 1 / -1; max-width: 56rem; margin-inline: auto">
-            <img
-              src="assets/screenshots/05-memory-saver.png"
-              alt="Tab Scoot memory saver optional setting in the popup"
-              width="1280"
-              height="800"
-              loading="lazy"
-            />
-            <figcaption>
-              <strong>Optional memory saver</strong>
-              <span>Choose how long idle tabs stay loaded in Settings.</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="block wrap" id="privacy" aria-labelledby="privacy-heading">
-        <h2 id="privacy-heading">Privacy</h2>
-        <div class="privacy-teaser">
-          <p id="privacy-teaser-text">
-            Tab Scoot handles <strong>tab URLs and titles</strong> (and names you give groups) <strong>only on your
-            device</strong> to power these features. There is no sign-in. Tab Scoot does not upload your browsing data to our servers.
+      <section id="demo" class="sample">
+        <div class="inner hero">
+          <h2 class="title">Seven tabs <em>down to one.</em></h2>
+          <p class="lead">
+            Set aside six sample tabs, then bring them back. This demo leaves your own tabs alone.
           </p>
-          <a class="btn btn-secondary" href="./privacy.html" style="flex-shrink: 0">Full privacy policy →</a>
+          <div class="demo">
+            <img class="rider" alt="" src="assets/scoot.svg" />
+            <div class="browser">
+              <div class="tabbar" aria-hidden="true">
+                <div class="dots"><i></i><i></i><i></i></div>
+                <div class="tab">
+                  <b style="background: #2178c9">T</b><span>Train times</span><i>×</i>
+                </div>
+                <div class="tab"><b style="background: #297f68">H</b><span>Hotel map</span><i>×</i></div>
+                <div class="tab active">
+                  <b style="background: #122631">K</b><span>Kyoto notes</span><i>×</i>
+                </div>
+                <div class="tab"><b style="background: #bc4128">B</b><span>Bike hire</span><i>×</i></div>
+                <div class="tab"><b style="background: #754923">C</b><span>Coffee</span><i>×</i></div>
+                <div class="tab"><b style="background: #6458d6">F</b><span>Flights</span><i>×</i></div>
+                <div class="tab"><b style="background: #bb474d">I</b><span>Inbox</span><i>×</i></div>
+                <strong>+</strong>
+              </div>
+              <div class="address">
+                <svg
+                  focusable="false"
+                  width="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 12H4m6 6-6-6 6-6" /></svg
+                ><svg
+                  focusable="false"
+                  width="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12h16m-6-6 6 6-6 6" /></svg
+                ><svg
+                  focusable="false"
+                  width="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 10a9 9 0 1 0-1 7M21 4v7h-7" /></svg
+                ><span>notes.example / trip-to-kyoto</span><img src="assets/mark.svg" alt="Tab Scoot" />
+              </div>
+              <div class="workspace">
+                <div class="doc">
+                  <small>Travel notebook &nbsp; / &nbsp; Japan</small>
+                  <h3>A weekend in Kyoto</h3>
+                  <p>
+                    Saturday morning · Pick up bikes by the river, then follow the path north to the old
+                    bookshops.
+                  </p>
+                </div>
+                <div class="mini">
+                  <div class="brand"><img src="assets/mark.svg" alt="" />Tab Scoot</div>
+                  <p aria-live="polite">7 tabs open. Keep Kyoto notes here.</p>
+                  <button>Set aside 6 tabs</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
-
-      <footer class="site wrap">
-        <p>
-          © <span id="y"></span> Tab Scoot ·
-          <a href="./privacy.html">Privacy policy</a>
-          ·
-          <a href="#main">Back to top</a>
+      <section id="features" class="tour">
+        <div class="inner hero">
+          <div>
+            <h2 class="title">Pick up where<br /><em>you left off.</em></h2>
+            <div class="steps">
+              <button data-screen="popup" aria-pressed="true" aria-controls="screenshots">
+                <b>01</b><span>Set tabs aside</span><i aria-hidden="true">↗</i>
+              </button>
+              <p>
+                Keep your current tab and pinned tabs open. Tab Scoot saves the others together on your
+                device.
+              </p>
+              <button data-screen="history" aria-pressed="false" aria-controls="screenshots">
+                <b>02</b><span>Recover a session</span><i aria-hidden="true">↗</i>
+              </button>
+              <p hidden>Reopen one page, restore a whole session or save it as a group for next time.</p>
+              <button data-screen="groups" aria-pressed="false" aria-controls="screenshots">
+                <b>03</b><span>Save a group</span><i aria-hidden="true">↗</i>
+              </button>
+              <p hidden>
+                Choose the tabs for a project and give the group a name. Reopen it as often as you like.
+              </p>
+              <button data-screen="search" aria-pressed="false" aria-controls="screenshots">
+                <b>04</b><span>Search tabs and groups</span><i aria-hidden="true">↗</i>
+              </button>
+              <p hidden>
+                Type part of a title or address to find an open tab. You can also search saved groups by
+                name.
+              </p>
+              <button data-screen="closed" aria-pressed="false" aria-controls="screenshots">
+                <b>05</b><span>Reopen recently closed tabs</span><i aria-hidden="true">↗</i>
+              </button>
+              <p hidden>
+                Use Chrome’s recently closed list to bring back a tab or window you closed by mistake.
+              </p>
+              <button data-screen="settings" aria-pressed="false" aria-controls="screenshots">
+                <b>06</b><span>Reduce memory use</span><i aria-hidden="true">↗</i>
+              </button>
+              <p hidden>
+                Choose when to unload idle background tabs. Click a tab to reload it. Unsaved changes can
+                be lost.
+              </p>
+            </div>
+          </div>
+          <div id="screenshots">
+            <div class="stage">
+              <svg focusable="false" class="curves" viewBox="0 0 500 600" preserveAspectRatio="none">
+                <rect width="500" height="600" fill="#163e3b" />
+                <path
+                  d="M-40 470Q46 278 276 354T560 114"
+                  fill="none"
+                  stroke="#207160"
+                  stroke-width="240"
+                />
+                <path
+                  d="M-40 470Q46 278 276 354T560 114"
+                  fill="none"
+                  stroke="#65e6bb"
+                  stroke-width="4"
+                  stroke-dasharray="22 15"
+                />
+                <g fill="#ffac64">
+                  <path d="M54 75l5 16 15 5-15 5-5 16-5-16-15-5 15-5Z" />
+                  <path d="M447 494l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z" />
+                </g></svg
+              ><img
+                class="shot"
+                src="assets/tour/popup-light.png"
+                width="768"
+                height="1104"
+                loading="lazy"
+                alt="Tab Scoot popup preview"
+              />
+            </div>
+            <div class="switch">
+              <b>Preview</b
+              ><button data-theme="light">
+                <svg
+                  focusable="false"
+                  width="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+                  /></svg
+                >Light</button
+              ><button data-theme="dark">
+                <svg
+                  focusable="false"
+                  width="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 14A9 9 0 0 1 10 3 9.2 9.2 0 1 0 21 14Z" /></svg
+                >Dark
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="privacy" class="privacy">
+        <svg
+          focusable="false"
+          width="21"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 2 3 6v6q1 7 9 10 8-3 9-10V6zM8 12l3 3 5-6" />
+        </svg>
+        <h2>Your tabs stay <em>on your device.</em></h2>
+        <p class="lead">
+          Tab Scoot saves groups and sessions in your Chrome profile. We never receive your tab titles,
+          URLs or searches.
         </p>
-      </footer>
+        <a href="privacy.html">Read the privacy policy →</a>
+      </section>
+      <section class="finish">
+        <h2>Ready to <em>scoot?</em></h2>
+        <a
+          href="https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm"
+          class="cta"
+          target="_blank"
+          rel="noopener"
+          ><svg
+            focusable="false"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="12" cy="12" r="10.5" />
+            <circle cx="12" cy="12" r="4.4" />
+            <path d="M12 7.6h9.5M8.3 14.3 3.6 6m12.2 8-4.6 8.5" /></svg
+          >Add to Chrome</a
+        ><img src="assets/scoot.svg" alt="" />
+      </section>
     </main>
-    <script>
-      document.getElementById('y').textContent = new Date().getFullYear();
-    </script>
+    <footer>
+      <a href="./" class="brand"><img src="assets/mark.svg" alt="" />Tab Scoot</a
+      ><a href="privacy.html">Privacy policy ↗</a>
+    </footer>
   </body>
 </html>

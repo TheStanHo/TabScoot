@@ -1,35 +1,15 @@
-# Tab Scoot — GitHub Pages site
+# Tab Scoot website
 
-Static **HTML + CSS** marketing site: **home** (`index.html`) with hero, feature grid, **screenshots** from the same images as `store-assets/chrome-web-store/`, a **privacy teaser**, and the full **`privacy.html`** policy.
+GitHub Pages serves this site from the repository root. Keep `CNAME` (tabscoot.stanho.dev) and `.nojekyll` in place. The site uses static HTML, CSS, JavaScript and local images. No build or backend is required.
 
-## Quick setup
+- [Homepage](https://tabscoot.stanho.dev/) uses sample tabs for the demo. It never reads the visitor’s tabs.
+- [Privacy policy](https://tabscoot.stanho.dev/privacy.html) is the URL registered with the Chrome Web Store. Keep this path stable and review the wording against extension behaviour and store disclosures before each release.
+- `theme.js` applies the system theme before rendering. A manual override is stored locally under `tabscoot-theme`. The tour preview switch only changes the screenshot.
+- `assets/tour/` contains light and dark captures from a test profile. Keep both versions of each screen in sync with the `data-screen` values in `index.html`. Use only sample data in screenshots.
+- Keep extension source and build artefacts in the private extension repository.
 
-1. Create a **new public** GitHub repository (example name: `tabscoot-site`).
-2. Copy **this entire folder** into that repo’s **root** (including `assets/`, `.nojekyll`, HTML, CSS, README).
-3. GitHub: **Settings → Pages → Source**: branch **`main`**, folder **`/` (root)**.
-4. Site URL examples:
-   - `https://<username>.github.io/<repo>/` (project site)
-   - `https://<username>.github.io/` (user site, if repo is `<username>.github.io`)
+## Preview and release
 
-Use **`…/privacy.html`** as the Chrome Web Store **Privacy policy URL** (or the homepage if you prefer).
+Serve this directory locally with a static server such as `python -m http.server 8000 --bind 127.0.0.1`. Check both pages on desktop and mobile, including the theme preference, reduced motion, sample tab restoration and every tour preview. Verify all installation links point to [Tab Scoot on the Chrome Web Store](https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm).
 
-## Syncing screenshots from the extension repo
-
-Images under `assets/screenshots/` and `assets/promo/` are **copies** of `store-assets/chrome-web-store/` so GitHub Pages does not depend on another repo path. After you update store screenshots, refresh the copies from the **ChromeExtension** repo root:
-
-```powershell
-Copy-Item "store-assets\chrome-web-store\screenshots\*.png" "tabscoot-site\assets\screenshots\" -Force
-Copy-Item "store-assets\chrome-web-store\promotional\*.png" "tabscoot-site\assets\promo\" -Force
-```
-
-Then commit and push the **tabscoot-site** repo.
-
-## Before you publish
-
-- **`index.html`**: Keep the **Chrome Web Store** button URL aligned with the published listing.
-- **`privacy.html`**: Keep text aligned with **`PRIVACY.md`** in the extension repo and with the **Privacy practices** tab in the developer dashboard (they must match behavior).
-- **Open Graph**: `og:image` is a relative path (`assets/promo/...`). For best social previews after deploy, you may switch it to the **full HTTPS URL** of that image on your live site.
-
-## Relationship to a private extension repo
-
-The extension codebase can stay **private**. This site repo only needs public **marketing + privacy** pages.
+After publishing through GitHub Pages, check the homepage and policy at the custom domain.

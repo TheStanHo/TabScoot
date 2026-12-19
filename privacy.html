@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -9,81 +9,209 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <title>Privacy policy — Tab Scoot</title>
     <meta name="robots" content="index,follow" />
+
+    <script src="theme.js"></script>
     <link rel="stylesheet" href="styles.css" />
+    <script defer src="site.js"></script>
   </head>
   <body>
-    <a class="skip" href="#policy-main">Skip to content</a>
-    <header class="site">
-      <div class="inner">
-        <a class="logo" href="./">Tab Scoot</a>
-        <nav class="site-nav" aria-label="Primary">
-          <a href="./#features">Features</a>
-          <a href="./#screenshots">Screenshots</a>
-          <a href="./#privacy">Privacy</a>
-          <a href="./privacy.html" aria-current="page">Privacy policy</a>
-        </nav>
-      </div>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="./" class="brand"><img src="assets/mark.svg" alt="" />Tab Scoot</a>
+      <nav aria-label="Primary">
+        <a href="./#demo">Demo</a><a href="./#features">Features</a
+        ><a href="privacy.html" aria-current="page">Privacy</a
+        ><button id="mode" aria-label="Switch theme">
+          <span class="day"
+            ><svg
+              focusable="false"
+              width="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 14A9 9 0 0 1 10 3 9.2 9.2 0 1 0 21 14Z" /></svg></span
+          ><span class="stars"
+            ><svg
+              focusable="false"
+              width="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+              /></svg
+          ></span></button
+        ><a
+          href="https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm"
+          class="cta small"
+          target="_blank"
+          rel="noopener"
+          ><svg
+            focusable="false"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="12" cy="12" r="10.5" />
+            <circle cx="12" cy="12" r="4.4" />
+            <path d="M12 7.6h9.5M8.3 14.3 3.6 6m12.2 8-4.6 8.5" /></svg
+          >Add to Chrome</a
+        >
+      </nav>
     </header>
-
-    <main id="policy-main" class="wrap">
-      <article class="policy">
+    <main id="main" class="policy">
+      <img src="assets/scoot.svg" alt="" class="policy-rider" />
+      <article>
         <h1>Tab Scoot privacy policy</h1>
 
         <p class="meta">Last updated 19 December 2026</p>
 
-        <p>Tab Scoot helps you organise, search, set aside and restore Chrome tabs. It processes your tab information on your device. We receive no copy of your browsing data. The extension has no account system, advertising, analytics or tracking.</p>
+        <p>
+          Tab Scoot helps you organise, search, set aside and restore Chrome tabs. It processes your tab
+          information on your device. We receive no copy of your browsing data. The extension has no
+          account system, advertising, analytics or tracking.
+        </p>
 
         <h2>Web history and tab management</h2>
 
-        <p><strong>Web history</strong> is the Chrome Web Store category for the URLs and page titles Tab Scoot uses. These can contain personal information, including search terms in a URL. Tab Scoot reads open tabs to show search results, switch tabs and save the tabs you choose. It uses tab and window identifiers, tab positions and pinned status to manage and restore tabs.</p>
+        <p>
+          <strong>Web history</strong> is the Chrome Web Store category for the URLs and page titles Tab
+          Scoot uses. These can contain personal information, including search terms in a URL. Tab Scoot
+          reads open tabs to show search results, switch tabs and save the tabs you choose. It uses tab
+          and window identifiers, tab positions and pinned status to manage and restore tabs.
+        </p>
 
-        <p>The Recently closed section reads entries from Chrome so you can reopen a tab or window. Tab Scoot does not keep a separate archive of Chrome’s browsing history.</p>
+        <p>
+          The Recently closed section reads entries from Chrome so you can reopen a tab or window. Tab
+          Scoot does not keep a separate archive of Chrome’s browsing history.
+        </p>
 
-        <p>If you enable memory saver, Tab Scoot checks background tabs across your windows every five minutes. It uses the time Chrome reports that you last accessed a tab and checks whether the tab is active, pinned, playing audio or already unloaded. Turning memory saver off stops these checks.</p>
+        <p>
+          If you enable memory saver, Tab Scoot checks background tabs across your windows every five
+          minutes. It uses the time Chrome reports that you last accessed a tab and checks whether the
+          tab is active, pinned, playing audio or already unloaded. Turning memory saver off stops these
+          checks.
+        </p>
 
         <h2>What stays on your device</h2>
 
-        <p><strong>Saved groups and set-aside tabs.</strong> Tab Scoot stores URLs, titles, tab positions and pinned status in <code>chrome.storage.local</code>, along with group names, session and group identifiers and creation times. Each set-aside creates a separate session. The popup uses Chrome’s local site icons to help you recognise tabs. Opening a saved group leaves it available until you delete it. Restoring set-aside tabs removes the restored entries from the list. If a restore fails partway through, the remaining entries stay available for another attempt.</p>
+        <p>
+          <strong>Saved groups and set-aside tabs.</strong> Tab Scoot stores URLs, titles, tab positions
+          and pinned status in <code>chrome.storage.local</code>, along with group names, session and
+          group identifiers and creation times. Each set-aside creates a separate session. The popup uses
+          Chrome’s local site icons to help you recognise tabs. Opening a saved group leaves it available
+          until you delete it. Restoring set-aside tabs removes the restored entries from the list. If a
+          restore fails partway through, the remaining entries stay available for another attempt.
+        </p>
 
-        <p><strong>Settings and restore progress.</strong> Tab Scoot stores your theme choice, memory saver preferences and shortcut assignments locally. Starting with version 1.0.14, an interrupted saved-group restore can also leave a window identifier, group identifier and retry position in <code>chrome.storage.session</code>. This temporary record clears when the restore succeeds in that window or the browser session ends.</p>
+        <p>
+          <strong>Settings and restore progress.</strong> Tab Scoot stores your theme choice, memory
+          saver preferences and shortcut assignments locally. Starting with version 1.0.14, an
+          interrupted saved-group restore can also leave a window identifier, group identifier and retry
+          position in <code>chrome.storage.session</code>. This temporary record clears when the restore
+          succeeds in that window or the browser session ends.
+        </p>
 
-        <p><strong>Search and shortcuts.</strong> A bundled script on HTTP and HTTPS pages recognises the palette shortcut and displays the search box. Tab Scoot processes search text locally without saving a search history. It does not log keystrokes or collect page text, images or form contents.</p>
+        <p>
+          <strong>Search and shortcuts.</strong> A bundled script on HTTP and HTTPS pages recognises the
+          palette shortcut and displays the search box. Tab Scoot processes search text locally without
+          saving a search history. It does not log keystrokes or collect page text, images or form
+          contents.
+        </p>
 
         <h2>Chrome permissions</h2>
 
         <table>
-          <thead><tr><th>Permission</th><th>How Tab Scoot uses it</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Permission</th>
+              <th>How Tab Scoot uses it</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><td><code>tabs</code></td><td>Read tab URLs and titles, switch tabs, close and reopen tabs, and unload eligible idle tabs.</td></tr>
-            <tr><td><code>storage</code></td><td>Keep groups, set-aside tabs, settings and temporary restore progress on your device.</td></tr>
-            <tr><td><code>favicon</code></td><td>Display site icons from Chrome in the popup.</td></tr>
-            <tr><td><code>sessions</code></td><td>Show Chrome’s recently closed tabs and windows and restore the entry you select.</td></tr>
-            <tr><td><code>alarms</code></td><td>Schedule checks while memory saver is enabled.</td></tr>
-            <tr><td><code>activeTab</code> and <code>scripting</code></td><td>Temporarily access the active page to load the bundled palette when you use the shortcut and the page script is unavailable.</td></tr>
-            <tr><td>Site access on <code>http://*/*</code> and <code>https://*/*</code></td><td>Run the shortcut listener and search overlay on supported websites.</td></tr>
+            <tr>
+              <td><code>tabs</code></td>
+              <td>
+                Read tab URLs and titles, switch tabs, close and reopen tabs, and unload eligible idle
+                tabs.
+              </td>
+            </tr>
+            <tr>
+              <td><code>storage</code></td>
+              <td>
+                Keep groups, set-aside tabs, settings and temporary restore progress on your device.
+              </td>
+            </tr>
+            <tr>
+              <td><code>favicon</code></td>
+              <td>Display site icons from Chrome in the popup.</td>
+            </tr>
+            <tr>
+              <td><code>sessions</code></td>
+              <td>Show Chrome’s recently closed tabs and windows and restore the entry you select.</td>
+            </tr>
+            <tr>
+              <td><code>alarms</code></td>
+              <td>Schedule checks while memory saver is enabled.</td>
+            </tr>
+            <tr>
+              <td><code>activeTab</code> and <code>scripting</code></td>
+              <td>
+                Temporarily access the active page to load the bundled palette when you use the shortcut
+                and the page script is unavailable.
+              </td>
+            </tr>
+            <tr>
+              <td>Site access on <code>http://*/*</code> and <code>https://*/*</code></td>
+              <td>Run the shortcut listener and search overlay on supported websites.</td>
+            </tr>
           </tbody>
         </table>
 
         <h2>Sharing and limited use</h2>
 
-        <p>Tab Scoot’s use of information received from Chrome APIs follows the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including its <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use requirements</a>. We use this information only for the tab management features described above. We do not sell your data, share it with third parties for their own use, or use or transfer it for advertising, creditworthiness, lending or unrelated purposes. We have no access to review your tabs.</p>
+        <p>
+          Tab Scoot’s use of information received from Chrome APIs follows the
+          <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq"
+            >Chrome Web Store User Data Policy</a
+          >, including its
+          <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use"
+            >Limited Use requirements</a
+          >. We use this information only for the tab management features described above. We do not sell
+          your data, share it with third parties for their own use, or use or transfer it for
+          advertising, creditworthiness, lending or unrelated purposes. We have no access to review your
+          tabs.
+        </p>
 
-        <p>When you reopen a tab, Chrome contacts the destination website as it normally would. That site receives the request. Chrome and the Chrome Web Store are covered by <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</p>
+        <p>
+          When you reopen a tab, Chrome contacts the destination website as it normally would. That site
+          receives the request. Chrome and the Chrome Web Store are covered by
+          <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.
+        </p>
 
         <h2>How to remove your data</h2>
 
-        <p>Use the popup to delete groups and sessions, or restore individual tabs or whole sessions. Uninstalling Tab Scoot removes its stored data from that Chrome profile. Chrome manages its own history and recently closed entries separately. Removing a group or uninstalling Tab Scoot does not erase Chrome’s history.</p>
-      </article>
-
-      <footer class="site wrap">
         <p>
-          <a href="./">← Home</a>
-          · Tab Scoot · © <span id="y"></span>
+          Use the popup to delete groups and sessions, or restore individual tabs or whole sessions.
+          Uninstalling Tab Scoot removes its stored data from that Chrome profile. Chrome manages its own
+          history and recently closed entries separately. Removing a group or uninstalling Tab Scoot does
+          not erase Chrome’s history.
         </p>
-      </footer>
+      </article>
+      <a class="back" href="./">← Back to Tab Scoot</a>
     </main>
-    <script>
-      document.getElementById('y').textContent = new Date().getFullYear();
-    </script>
+    <footer>
+      <a href="./" class="brand"><img src="assets/mark.svg" alt="" />Tab Scoot</a
+      ><a href="privacy.html">Privacy policy ↗</a>
+    </footer>
   </body>
 </html>
