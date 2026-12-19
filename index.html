@@ -7,29 +7,29 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <title>Tab Scoot — Tab groups, set-aside, palette search · all local</title>
+    <title>Tab Scoot for Chrome — Save, search and restore tabs</title>
     <meta
       name="description"
-      content="Tab Scoot for Chrome: set-aside mode, saved tab groups, fuzzy command palette, recently closed, optional memory saver. No account — data stays on your device."
+      content="Set tabs aside, search past sessions and reopen saved groups without duplicates. Tab Scoot keeps your tabs on your device. No account needed."
     />
-    <meta property="og:title" content="Tab Scoot" />
+    <meta property="og:title" content="Tab Scoot for Chrome — Clear your tabs. Keep your place." />
     <meta
       property="og:description"
-      content="Calmer tabs in Chrome: set-aside, saved groups, palette search, optional discard — local only."
+      content="Save a group, find a tab from yesterday or bring back a whole session. Your tabs stay on your device."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="https://tabscoot.stanho.dev/assets/promo/marquee-1400x560.png" />
 
     <script src="theme.js?v=b11811b0"></script>
-    <link rel="stylesheet" href="styles.css?v=0580d1cb" />
-    <script defer src="site.js?v=2900658a"></script>
+    <link rel="stylesheet" href="styles.css?v=b27d2d4c" />
+    <script defer src="site.js?v=4f4c9543"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <a href="./" class="brand"><img src="assets/mark.svg" alt="" />Tab Scoot</a>
       <nav aria-label="Primary">
-        <a href="./#demo">Demo</a><a href="./#features">Features</a><a href="privacy.html">Privacy</a
+        <a href="./#demo">Demo</a><a href="./#features">Features</a><a href="#updates">What’s new</a><a href="privacy.html">Privacy</a
         ><button id="mode" aria-label="Switch theme">
           <span class="day"
             ><svg
@@ -304,7 +304,8 @@
         <div class="inner hero">
           <h2 class="title">Seven tabs <em>down to one.</em></h2>
           <p class="lead">
-            Set aside six sample tabs, then bring them back. This demo leaves your own tabs alone.
+            Set aside six sample tabs. Restore them, or try deleting the session and undoing it.
+            Your own tabs stay untouched.
           </p>
           <div class="demo">
             <img class="rider" alt="" src="assets/scoot.svg" />
@@ -371,8 +372,9 @@
                 </div>
                 <div class="mini">
                   <div class="brand"><img src="assets/mark.svg" alt="" />Tab Scoot</div>
-                  <p aria-live="polite">7 tabs open. Keep Kyoto notes here.</p>
-                  <button>Set aside 6 tabs</button>
+                  <p role="status">7 tabs open. Keep Kyoto notes here.</p>
+                  <button id="sample-action">Set aside 6 tabs</button>
+                  <button id="sample-delete" hidden>Delete session</button>
                 </div>
               </div>
             </div>
@@ -388,25 +390,25 @@
                 <b>01</b><span>Set tabs aside</span><i aria-hidden="true">↗</i>
               </button>
               <p>
-                Keep your current tab and pinned tabs open. Tab Scoot saves the others together on your
-                device.
+                Your current tab, pinned tabs and pages still loading stay open. Tabs playing audio
+                stay open too, unless you turn that off in Settings.
               </p>
               <button data-screen="history" aria-pressed="false" aria-controls="screenshots">
                 <b>02</b><span>Recover a session</span><i aria-hidden="true">↗</i>
               </button>
-              <p hidden>Reopen one page, restore a whole session or save it as a group for next time.</p>
+              <p hidden>Reopen one page or a whole session. If you delete a session by mistake, you have 30 seconds to undo it.</p>
               <button data-screen="groups" aria-pressed="false" aria-controls="screenshots">
-                <b>03</b><span>Save a group</span><i aria-hidden="true">↗</i>
+                <b>03</b><span>Edit a saved group</span><i aria-hidden="true">↗</i>
               </button>
               <p hidden>
-                Choose the tabs for a project and give the group a name. Reopen it as often as you like.
+                Rename a group, add open tabs or remove saved pages. Editing a group leaves your open tabs alone.
               </p>
               <button data-screen="search" aria-pressed="false" aria-controls="screenshots">
-                <b>04</b><span>Search tabs and groups</span><i aria-hidden="true">↗</i>
+                <b>04</b><span>Search tabs, groups and history</span><i aria-hidden="true">↗</i>
               </button>
               <p hidden>
-                Type part of a title or address to find an open tab. You can also search saved groups by
-                name.
+                Find a page by title or address, a group by name or a session by date. Try “yesterday”
+                to find tabs you set aside the day before.
               </p>
               <button data-screen="closed" aria-pressed="false" aria-controls="screenshots">
                 <b>05</b><span>Reopen recently closed tabs</span><i aria-hidden="true">↗</i>
@@ -415,11 +417,11 @@
                 Use Chrome’s recently closed list to bring back a tab or window you closed by mistake.
               </p>
               <button data-screen="settings" aria-pressed="false" aria-controls="screenshots">
-                <b>06</b><span>Reduce memory use</span><i aria-hidden="true">↗</i>
+                <b>06</b><span>Choose how tabs reopen</span><i aria-hidden="true">↗</i>
               </button>
               <p hidden>
-                Choose when to unload idle background tabs. Click a tab to reload it. Unsaved changes can
-                be lost.
+                Open every tab in a saved group, skip duplicates or focus an existing tab in this window.
+                Settings also lets you choose when Memory Saver unloads idle tabs. Unsaved changes can be lost.
               </p>
             </div>
           </div>
@@ -446,7 +448,7 @@
                 </g></svg
               ><img
                 class="shot"
-                src="assets/tour/popup-light.png"
+                src="assets/tour/popup-light.png?v=1.2.0"
                 width="768"
                 height="1104"
                 loading="lazy"
@@ -486,6 +488,24 @@
               </button>
             </div>
           </div>
+        </div>
+      </section>
+      <section id="updates" class="inner updates" aria-labelledby="release-title">
+        <h2 id="release-title">What’s new in <em>1.2.0</em></h2>
+        <div>
+          <p>Search your set-aside history, edit saved groups and skip duplicate tabs.
+            Undo the last group or session deletion within 30 seconds.</p>
+          <p>Set Aside now protects tabs playing audio by default. Memory Saver rechecks idle tabs
+            before unloading them. Tab Scoot runs only in regular Chrome windows.</p>
+          <details>
+            <summary>Keyboard shortcuts</summary>
+            <p>Open search with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd>.
+              Use <kbd>Z</kbd> instead of <kbd>K</kbd> to set tabs aside.
+              On Mac, use <kbd>Command</kbd> instead of <kbd>Ctrl</kbd>.</p>
+            <p>In search, use <kbd>↑</kbd> and <kbd>↓</kbd> to select a result,
+              <kbd>Enter</kbd> to open it and <kbd>Esc</kbd> to close search.
+              You can change the default shortcuts in Chrome’s extension settings.</p>
+          </details>
         </div>
       </section>
       <section id="privacy" class="privacy">

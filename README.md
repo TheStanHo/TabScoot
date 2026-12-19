@@ -8,6 +8,25 @@ GitHub Pages serves this site from the repository root. Keep `CNAME` (tabscoot.s
 - `assets/tour/` contains light and dark captures from a test profile. Keep both versions of each screen in sync with the `data-screen` values in `index.html`. Use only sample data in screenshots.
 - Keep extension source and build artefacts in the private extension repository.
 
+## Website tests
+
+Use Node.js 22 and run the following from this directory.
+
+```sh
+npm ci
+npx playwright-core install chromium
+npm test
+```
+
+To reuse an existing Chromium installation, set `CHROMIUM_PATH` to its executable and skip the browser download.
+Tests serve the checked-out files through Playwright at an isolated test origin. They cover narrow and wide
+layouts, release links, keyboard help, all twelve tour images, themes, blocked storage,
+reduced motion and the 30-second Undo window. GitHub Actions runs these checks on pushes and pull requests.
+
+The 1.2.0 tour uses sample Kyoto travel pages. Capture the popup at 384 × 552 CSS pixels with
+a device scale factor of 2. When replacing images, update the preview version in `index.html`,
+`site.js` and the tour test. Refresh the stylesheet and script cache keys on both pages.
+
 ## Preview and release
 
 Serve this directory locally with a static server such as `python -m http.server 8000 --bind 127.0.0.1`. Check both pages on desktop and mobile, including the theme preference, reduced motion, sample tab restoration and every tour preview. Verify all installation links point to [Tab Scoot on the Chrome Web Store](https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm).
