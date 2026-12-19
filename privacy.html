@@ -127,6 +127,14 @@
         </p>
 
         <p>
+          <strong>Restoring tabs across windows (version 1.2.0 and later).</strong> When you set tabs
+          aside, Tab Scoot saves the original window identifier in <code>chrome.storage.session</code>
+          on your device so the tabs can return to their original window. Restarting Chrome clears
+          the identifier but keeps your set-aside tabs. If the original window has closed or Chrome
+          has restarted, the tabs reopen in the window where you choose Restore.
+        </p>
+
+        <p>
           <strong>Undo (version 1.2.0 and later).</strong> Tab Scoot temporarily keeps the last deleted group or set-aside session,
           including tab titles and URLs, in <code>chrome.storage.session</code>. Undo is available for
           30 seconds. The extension schedules removal of the copy when that time expires. Chrome may
@@ -171,7 +179,7 @@
               <td><code>storage</code></td>
               <td>
                 Keep groups, set-aside tabs, settings and restore progress on your device. Version 1.2.0
-                also stores temporary Undo data.
+                also stores temporary window identifiers and Undo data.
               </td>
             </tr>
             <tr>
