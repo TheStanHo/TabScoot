@@ -61,6 +61,16 @@ for (const width of [320, 390, 821, 1280]) {
       assert.deepEqual(links, Array(path ? 1 : 3).fill(store));
     }
     assert.match(await page.locator("article").innerText(), /30 seconds/);
+    const restoration = page.locator("article p").filter({ hasText: "Restoring tabs across windows" });
+    assert(await restoration.isVisible(), "Missing multi-window restoration disclosure");
+    const disclosure = await restoration.innerText();
+    assert.match(disclosure, /1\.2\.0/);
+    assert.match(disclosure, /original window identifier in chrome\.storage\.session/);
+    assert.match(disclosure, /return to their original window/);
+    assert.match(disclosure, /restarting Chrome clears the identifier but keeps your set-aside tabs/i);
+    assert.match(disclosure, /window has closed or Chrome has restarted, .*window where you choose Restore/);
+    const storage = page.getByRole("row").filter({ has: page.getByText("storage", { exact: true }) });
+    assert.match(await storage.innerText(), /temporary window identifiers and Undo data/);
     if (width > 820) {
       await page.getByRole("link", { name: "What’s new" }).click();
       await page.waitForURL(base + "#updates");
