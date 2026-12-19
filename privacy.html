@@ -86,10 +86,21 @@
         <h2>Web history and tab management</h2>
 
         <p>
+          From version 1.2.0, Tab Scoot is unavailable in Incognito windows. Updating leaves existing
+          groups and set-aside sessions unchanged. You can delete older entries from Saved groups or History.
+        </p>
+
+        <p>
           <strong>Web history</strong> is the Chrome Web Store category for the URLs and page titles Tab
           Scoot uses. These can contain personal information, including search terms in a URL. Tab Scoot
           reads open tabs to show search results, switch tabs and save the tabs you choose. It uses tab
           and window identifiers, tab positions and pinned status to manage and restore tabs.
+        </p>
+
+        <p>
+          From version 1.2.0, Set Aside checks whether tabs are loading or navigating and uses Chrome’s audible status to
+          keep tabs playing sound open by default. You can turn off this audio protection in Settings.
+          Tab Scoot does not record or listen to audio.
         </p>
 
         <p>
@@ -116,6 +127,14 @@
         </p>
 
         <p>
+          <strong>Undo (version 1.2.0 and later).</strong> Tab Scoot temporarily keeps the last deleted group or set-aside session,
+          including tab titles and URLs, in <code>chrome.storage.session</code>. Undo is available for
+          30 seconds. The extension schedules removal of the copy when that time expires. Chrome may
+          delay cleanup while asleep. Undoing the deletion, deleting another item or ending the browser
+          session also clears or replaces the copy.
+        </p>
+
+        <p>
           <strong>Settings and restore progress.</strong> Tab Scoot stores your theme choice, memory
           saver preferences and shortcut assignments locally. Starting with version 1.0.14, an
           interrupted saved-group restore can also leave a window identifier, group identifier and retry
@@ -125,9 +144,10 @@
 
         <p>
           <strong>Search and shortcuts.</strong> A bundled script on HTTP and HTTPS pages recognises the
-          palette shortcut and displays the search box. Tab Scoot processes search text locally without
-          saving a search history. It does not log keystrokes or collect page text, images or form
-          contents.
+          palette shortcut and displays the search box. Tab Scoot searches open tabs and saved groups
+          locally. From version 1.2.0, the search also includes set-aside sessions.
+          Tab Scoot does not save search queries, log keystrokes or collect
+          page text, images or form contents.
         </p>
 
         <h2>Chrome permissions</h2>
@@ -150,7 +170,8 @@
             <tr>
               <td><code>storage</code></td>
               <td>
-                Keep groups, set-aside tabs, settings and temporary restore progress on your device.
+                Keep groups, set-aside tabs, settings and restore progress on your device. Version 1.2.0
+                also stores temporary Undo data.
               </td>
             </tr>
             <tr>
@@ -163,7 +184,7 @@
             </tr>
             <tr>
               <td><code>alarms</code></td>
-              <td>Schedule checks while memory saver is enabled.</td>
+              <td>Schedule memory saver checks and, from version 1.2.0, cleanup of temporary Undo data.</td>
             </tr>
             <tr>
               <td><code>activeTab</code> and <code>scripting</code></td>
