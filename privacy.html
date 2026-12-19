@@ -29,7 +29,7 @@
       <article class="policy">
         <h1>Tab Scoot privacy policy</h1>
 
-        <p class="meta">Last updated 18 December 2026</p>
+        <p class="meta">Last updated 19 December 2026</p>
 
         <p>Tab Scoot helps you organise, search, set aside and restore Chrome tabs. It processes your tab information on your device. We receive no copy of your browsing data. The extension has no account system, advertising, analytics or tracking.</p>
 
@@ -43,9 +43,9 @@
 
         <h2>What stays on your device</h2>
 
-        <p><strong>Saved groups and set-aside tabs.</strong> Tab Scoot stores URLs, titles, tab positions and pinned status in <code>chrome.storage.local</code>, along with group names, identifiers and creation times. Opening a saved group leaves it available until you delete it. Restoring set-aside tabs removes the restored entries from the list. If a restore fails partway through, the remaining entries stay available for another attempt.</p>
+        <p><strong>Saved groups and set-aside tabs.</strong> Tab Scoot stores URLs, titles, tab positions and pinned status in <code>chrome.storage.local</code>, along with group names, session and group identifiers and creation times. Each set-aside creates a separate session. The popup uses Chrome’s local site icons to help you recognise tabs. Opening a saved group leaves it available until you delete it. Restoring set-aside tabs removes the restored entries from the list. If a restore fails partway through, the remaining entries stay available for another attempt.</p>
 
-        <p><strong>Settings and restore progress.</strong> Tab Scoot stores memory saver preferences and shortcut assignments locally. Starting with version 1.0.14, an interrupted saved-group restore can also leave a window identifier, group identifier and retry position in <code>chrome.storage.session</code>. This temporary record clears when the restore succeeds in that window or the browser session ends.</p>
+        <p><strong>Settings and restore progress.</strong> Tab Scoot stores your theme choice, memory saver preferences and shortcut assignments locally. Starting with version 1.0.14, an interrupted saved-group restore can also leave a window identifier, group identifier and retry position in <code>chrome.storage.session</code>. This temporary record clears when the restore succeeds in that window or the browser session ends.</p>
 
         <p><strong>Search and shortcuts.</strong> A bundled script on HTTP and HTTPS pages recognises the palette shortcut and displays the search box. Tab Scoot processes search text locally without saving a search history. It does not log keystrokes or collect page text, images or form contents.</p>
 
@@ -56,6 +56,7 @@
           <tbody>
             <tr><td><code>tabs</code></td><td>Read tab URLs and titles, switch tabs, close and reopen tabs, and unload eligible idle tabs.</td></tr>
             <tr><td><code>storage</code></td><td>Keep groups, set-aside tabs, settings and temporary restore progress on your device.</td></tr>
+            <tr><td><code>favicon</code></td><td>Display site icons from Chrome in the popup.</td></tr>
             <tr><td><code>sessions</code></td><td>Show Chrome’s recently closed tabs and windows and restore the entry you select.</td></tr>
             <tr><td><code>alarms</code></td><td>Schedule checks while memory saver is enabled.</td></tr>
             <tr><td><code>activeTab</code> and <code>scripting</code></td><td>Temporarily access the active page to load the bundled palette when you use the shortcut and the page script is unavailable.</td></tr>
@@ -71,7 +72,7 @@
 
         <h2>How to remove your data</h2>
 
-        <p>Use the popup to delete saved groups or restore set-aside tabs. Uninstalling Tab Scoot removes its stored data from that Chrome profile. Chrome manages its own history and recently closed entries separately. Removing a group or uninstalling Tab Scoot does not erase Chrome’s history.</p>
+        <p>Use the popup to delete groups and sessions, or restore individual tabs or whole sessions. Uninstalling Tab Scoot removes its stored data from that Chrome profile. Chrome manages its own history and recently closed entries separately. Removing a group or uninstalling Tab Scoot does not erase Chrome’s history.</p>
       </article>
 
       <footer class="site wrap">
