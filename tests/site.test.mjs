@@ -257,7 +257,9 @@ for (const width of [320, 1280]) {
         !performance.getEntriesByType("resource").some(r => /\.(webm|mp4)$/.test(r.name));
     }));
     await page.locator("#video summary").press("Enter");
-    assert.match(await page.locator("#video details[open]").innerText(), /Temple gardens/);
+    const transcript = await page.locator("#video details[open]").innerText();
+    assert.match(transcript, /19 tabs.*18 tabs.*Temple gardens.*17 remaining/s);
+    assert.match(transcript, /Ctrl\+Shift\+K.*train.*Enter.*Train times/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const result = await video.evaluate(async el => {
       el.muted = true;
@@ -267,7 +269,7 @@ for (const width of [320, 1280]) {
       el.pause();
       return [el.duration, el.currentTime, el.videoWidth, el.videoHeight, el.currentSrc];
     });
-    assert(Math.abs(result[0] - 36) < 0.1 && result[1] > 0);
+    assert(Math.abs(result[0] - 42) < 0.1 && result[1] > 0);
     assert.equal(result[2] / result[3], 16 / 9);
     const format = await video.evaluate(el =>
       el.canPlayType(el.querySelector("source").type) ? "mp4" : "webm");

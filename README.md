@@ -42,7 +42,7 @@ the current cream, orange and mint palette. Review it if the artwork changes. In
 
 ## Preview and release
 
-The homepage link `/#video` opens the 36-second demo section. Keep the exported media
+The homepage link `/#video` opens the 42-second demo section. Keep the exported media
 in `assets/video/`. The player uses native controls, a poster, captions and a transcript.
 After publishing, check playback, seeking and the direct MP4 link over HTTPS.
 Include both MP4 and WebM when updating a release and keep the captions in sync.
