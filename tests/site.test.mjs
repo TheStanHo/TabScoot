@@ -143,6 +143,10 @@ test("Public HTML exposes search metadata, working anchors and install links wit
     assert(links.includes(store));
     for (const href of links.filter(url => url.startsWith(base))) {
       const { pathname, hash } = new URL(href);
+      if (pathname === "/assets/video/tab-scoot.mp4") {
+        assert((await readFile(pathname.slice(1))).length > 0);
+        continue;
+      }
       assert(pages.has(pathname.slice(1)), href);
       if (hash) {
         const target = pageFile(pathname.slice(1));
@@ -205,8 +209,8 @@ for (const width of [320, 390, 821, 1280]) {
       assert.equal(page.url(), base + "#updates");
       assert(await page.locator("header").evaluate(el => el.scrollWidth <= el.clientWidth));
     }
-    await page.locator("summary").press("Enter");
-    assert.match(await page.locator("details").innerText(), /Ctrl.*Shift.*K/);
+    await page.locator("#updates summary").press("Enter");
+    assert.match(await page.locator("#updates details").innerText(), /Ctrl.*Shift.*K/);
     for (const path of ["", "privacy.html"]) {
       if (path) {
         await page.locator(".privacy a").click();
@@ -231,6 +235,49 @@ for (const width of [320, 390, 821, 1280]) {
       await page.getByRole("link", { name: "What’s new" }).click();
       await page.waitForURL(base + "#updates");
     }
+  });
+}
+
+for (const width of [320, 1280]) {
+  test("Self-hosted film plays on demand with captions and transcript at " + width, async t => {
+    const page = await visit(t, width);
+    const video = page.locator("#video video");
+    assert.equal(await video.locator("source").count(), 2);
+    assert.equal(await video.locator("source").first().getAttribute("src"), "assets/video/tab-scoot.mp4");
+    assert.equal(await video.locator("source").last().getAttribute("src"), "assets/video/tab-scoot.webm");
+    assert.equal(await page.locator("#video .watch-info a").getAttribute("href"), "assets/video/tab-scoot.mp4");
+    await page.locator('.intro a[href="#video"]').press("Enter");
+    await page.waitForURL(base + "#video");
+    assert(await video.evaluate(async el => {
+      const poster = new Image();
+      poster.src = el.poster;
+      await poster.decode();
+      return el.controls && !el.autoplay && el.playsInline && el.paused &&
+        el.preload === "none" && el.readyState === 0 && poster.width === 1920 && poster.height === 1080 &&
+        !performance.getEntriesByType("resource").some(r => /\.(webm|mp4)$/.test(r.name));
+    }));
+    await page.locator("#video summary").press("Enter");
+    const transcript = await page.locator("#video details[open]").innerText();
+    assert.match(transcript, /19 tabs.*18 tabs.*Temple gardens.*17 remaining/s);
+    assert.match(transcript, /Ctrl\+Shift\+K.*train.*Enter.*Train times/);
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const result = await video.evaluate(async el => {
+      el.muted = true;
+      el.textTracks[0].mode = "hidden";
+      await el.play();
+      await new Promise(resolve => el.addEventListener("timeupdate", resolve, { once: true }));
+      el.pause();
+      return [el.duration, el.currentTime, el.videoWidth, el.videoHeight, el.currentSrc];
+    });
+    assert(Math.abs(result[0] - 42) < 0.1 && result[1] > 0);
+    assert.equal(result[2] / result[3], 16 / 9);
+    const format = await video.evaluate(el =>
+      el.canPlayType(el.querySelector("source").type) ? "mp4" : "webm");
+    assert.equal(result[4], base + "assets/video/tab-scoot." + format);
+    t.diagnostic("Decoded " + format);
+    await page.waitForFunction(() => document.querySelector("video").textTracks[0].cues?.length > 1);
+    await page.locator('#video a[href="#demo"]').click();
+    await page.waitForURL(base + "#demo");
   });
 }
 
