@@ -67,6 +67,45 @@ test("Crawler instructions and sitemap cover every public HTML page once", async
   assert.deepEqual(urls.sort(), [...pages.keys()].map(path => origin + path).sort());
 });
 
+test("Social cards keep their brand, rider and headline in square and wide centre crops", async t => {
+  const page = await visit(t);
+  for (const id of ["home", "guide", "privacy"]) {
+    const file = "assets/promo/social-" + id + ".png";
+    const bytes = await readFile(file);
+    assert(bytes.length < 250_000, file + " exceeds the preview size budget");
+    const stats = await page.evaluate(async url => {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      // Count the cream and mint lettering and orange rider in the actual PNG.
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      const counts = [0, 0, 0];
+      let clipped = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const x = (i / 4) % canvas.width;
+        const y = Math.floor(i / 4 / canvas.width);
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        const mark = y < 120 && r > 240 && g > 240 && b > 220;
+        const rider = y >= 120 && y < 390 && r > 245 && g < 155 && b < 90;
+        const copy = y >= 390 && g > 220 && b > 165 && (r > 230 || (r < 135 && g < 240));
+        if (!mark && !rider && !copy) continue;
+        counts[mark ? 0 : rider ? 1 : 2]++;
+        // Intersection of the 1:1 and 2:1 crops, with room for padding.
+        if (x < 305 || x >= 895 || y < 35 || y >= 595) clipped++;
+      }
+      return { width: canvas.width, height: canvas.height, counts, clipped };
+    }, base + file);
+    assert.deepEqual([stats.width, stats.height], [1200, 630]);
+    assert(stats.counts.every(n => n > 1000), file + " is missing artwork or lettering");
+    assert.equal(stats.clipped, 0, file + " loses content when cropped");
+  }
+});
+
 test("Public HTML exposes search metadata, working anchors and install links without JavaScript", async t => {
   const page = await visit(t, 390, "light", false);
   const descriptions = new Set();
@@ -85,6 +124,14 @@ test("Public HTML exposes search metadata, working anchors and install links wit
     assert.match(await page.title(), title);
     assert.match(await meta("og:title"), /Tab Scoot/);
     const image = new URL(await meta("og:image"));
+    assert.equal(image.href, origin + "assets/promo/social-" +
+      (path === guide ? "guide" : path ? "privacy" : "home") + ".png");
+    assert.equal(await meta("og:image:type"), "image/png");
+    for (const key of ["title", "description", "image", "image:alt"]) {
+      const field = head.locator(`meta[name="twitter:${key}"]`);
+      assert.equal(await field.count(), 1, path + " twitter:" + key);
+      assert.equal(await field.getAttribute("content"), await meta("og:" + key));
+    }
     assert.equal(image.origin + "/", origin);
     const png = await readFile("." + image.pathname);
     assert.equal(png.readUInt32BE(16), Number(await meta("og:image:width")));
