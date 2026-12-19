@@ -1,6 +1,7 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
+import { readFile, readdir } from "node:fs/promises";
 
 const base = "https://tabscoot.test/";
 const store = "https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm";
@@ -10,8 +11,8 @@ before(async () => {
 });
 after(async () => browser?.close());
 
-async function visit(t, width = 1280, colorScheme = "light") {
-  const page = await browser.newPage({ viewport: { width, height: 850 }, colorScheme, reducedMotion: "reduce" });
+async function visit(t, width = 1280, colorScheme = "light", javaScriptEnabled = true) {
+  const page = await browser.newPage({ viewport: { width, height: 850 }, colorScheme, reducedMotion: "reduce", javaScriptEnabled });
   const errors = [];
   page.setDefaultTimeout(8000);
   page.on("pageerror", error => errors.push(error.message));
@@ -38,6 +39,70 @@ async function visit(t, width = 1280, colorScheme = "light") {
   await page.goto(base);
   return page;
 }
+
+const origin = "https://tabscoot.stanho.dev/";
+
+test("Crawler instructions and sitemap cover every public HTML page once", async t => {
+  assert.equal((await readFile("CNAME", "utf8")).trim(), new URL(origin).hostname);
+  const robots = (await readFile("robots.txt", "utf8")).trim().replaceAll("\r", "");
+  assert.equal(robots, "User-agent: *\nAllow: /\n\nSitemap: " + origin + "sitemap.xml");
+  const page = await visit(t);
+  const xml = await readFile("sitemap.xml", "utf8");
+  const urls = await page.evaluate(source => {
+    const doc = new DOMParser().parseFromString(source, "application/xml");
+    if (doc.documentElement.namespaceURI !== "http://www.sitemaps.org/schemas/sitemap/0.9") return [];
+    return Array.from(doc.querySelectorAll("urlset > url > loc"), el => el.textContent);
+  }, xml);
+  const files = (await readdir(".")).filter(name => name.endsWith(".html"));
+  assert.deepEqual(urls.sort(), files.map(name => origin + (name === "index.html" ? "" : name)).sort());
+});
+
+test("Public HTML exposes search metadata, working anchors and install links without JavaScript", async t => {
+  const page = await visit(t, 390, "light", false);
+  const descriptions = new Set();
+  for (const path of ["", "privacy.html"]) {
+    if (path) await page.goto(base + path);
+    const head = page.locator("head");
+    const meta = key => head.locator(`meta[name="${key}"],meta[property="${key}"]`).getAttribute("content");
+    assert.equal(await head.locator('link[rel="canonical"]').getAttribute("href", { timeout: 1000 }), origin + path);
+    assert.equal(await meta("og:url"), origin + path);
+    assert.equal(await meta("og:site_name"), "Tab Scoot");
+    assert.equal(await meta("twitter:card"), "summary_large_image");
+    const description = await meta("description");
+    assert(description.trim());
+    descriptions.add(description);
+    assert((await meta("og:description")).trim());
+    assert.match(await page.title(), path ? /privacy policy/i : /Chrome tab manager/i);
+    assert.match(await meta("og:title"), /Tab Scoot/);
+    const image = new URL(await meta("og:image"));
+    assert.equal(image.origin + "/", origin);
+    const png = await readFile("." + image.pathname);
+    assert.equal(png.readUInt32BE(16), Number(await meta("og:image:width")));
+    assert.equal(png.readUInt32BE(20), Number(await meta("og:image:height")));
+    assert(await meta("og:image:alt"));
+    assert.equal(await page.locator("h1").count(), 1);
+    assert.equal(await head.locator('meta[name="robots"][content*="noindex" i]').count(), 0);
+    const links = await page.locator("a").evaluateAll(els => els.map(a => a.href));
+    assert(links.includes(store));
+    for (const href of links.filter(url => url.startsWith(base))) {
+      const { pathname, hash } = new URL(href);
+      assert(["/", "/privacy.html"].includes(pathname), href);
+      if (hash) {
+        const target = pathname === "/" ? "index.html" : "privacy.html";
+        assert((await readFile(target, "utf8")).includes('id="' + hash.slice(1) + '"'), href);
+      }
+    }
+    if (!path) {
+      assert.match(await page.locator(".intro .lead").innerText(), /Chrome tab manager/i);
+      const schema = JSON.parse(await head.locator('script[type="application/ld+json"]').textContent());
+      assert.equal(schema["@context"], "https://schema.org");
+      assert.equal(schema["@type"], "WebSite");
+      assert.equal(schema.name, "Tab Scoot");
+      assert.equal(schema.url, origin);
+    }
+  }
+  assert.equal(descriptions.size, 2);
+});
 
 for (const width of [320, 390, 821, 1280]) {
   test("Release notes, keyboard help, privacy and installation links at " + width + "px", async t => {
