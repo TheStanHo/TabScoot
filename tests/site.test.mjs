@@ -231,6 +231,17 @@ for (const width of [320, 390, 821, 1280]) {
     assert.match(disclosure, /window has closed or Chrome has restarted, .*window where you choose Restore/);
     const storage = page.getByRole("row").filter({ has: page.getByText("storage", { exact: true }) });
     assert.match(await storage.innerText(), /temporary window identifiers and Undo data/);
+    const frames = page.locator("article p").filter({ hasText: "Embedded frames" });
+    assert(await frames.isVisible(), "Missing embedded frame disclosure");
+    const frameText = await frames.innerText();
+    assert.match(frameText, /1\.2\.1/);
+    assert.match(frameText, /supported embedded frames/i);
+    assert.match(frameText, /sends Tab Scoot only a request to open search/i);
+    assert.match(frameText, /main page displays the search box and results/i);
+    const search = page.locator("article p").filter({ hasText: "Search and shortcuts" });
+    assert.match(await search.innerText(), /does not save search queries, log keystrokes or collect page text, images or form contents/);
+    const siteAccess = page.getByRole("row").filter({ hasText: "Site access on" });
+    assert.match(await siteAccess.innerText(), /shortcut.*embedded frames.*main page/i);
     if (width > 820) {
       await page.getByRole("link", { name: "What’s new" }).click();
       await page.waitForURL(base + "#updates");
