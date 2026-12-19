@@ -28,6 +28,18 @@ The 1.2.0 tour uses sample Kyoto travel pages. Capture the popup at 384 × 552 C
 a device scale factor of 2. When replacing images, update the preview version in `index.html`,
 `site.js` and the tour test. Refresh the stylesheet and script cache keys on all pages.
 
+## Social sharing cards
+
+The homepage, saving guide and privacy policy each reference a dedicated 1200 × 630 PNG in
+`assets/promo/`. Keep Open Graph and X card metadata in the HTML so it works without JavaScript.
+Run `npm run social:cards` from the repository root to rebuild the three PNGs with Chromium
+and the existing scooter SVG. Font metrics vary by system. The originals use Segoe UI and Georgia.
+Commit the rendered files so deployment needs no build step.
+
+Run `npm test` to check metadata, decoded images and crop margins. The pixel check uses
+the current cream, orange and mint palette. Review it if the artwork changes. Inspect centred
+1:1, 1.91:1 and 2:1 previews visually and check the deployed links in platform preview tools.
+
 ## Preview and release
 
 Serve this directory locally with a static server such as `python -m http.server 8000 --bind 127.0.0.1`. Check all pages on desktop and mobile, including the theme preference, reduced motion, sample tab restoration and every tour preview. Verify all installation links point to [Tab Scoot on the Chrome Web Store](https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm).
