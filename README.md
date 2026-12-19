@@ -42,6 +42,11 @@ the current cream, orange and mint palette. Review it if the artwork changes. In
 
 ## Preview and release
 
+The homepage link `/#video` opens the 36-second demo section. Keep the exported media
+in `assets/video/`. The player uses native controls, a poster, captions and a transcript.
+After publishing, check playback, seeking and the direct MP4 link over HTTPS.
+Include both MP4 and WebM when updating a release and keep the captions in sync.
+
 Serve this directory locally with a static server such as `python -m http.server 8000 --bind 127.0.0.1`. Check all pages on desktop and mobile, including the theme preference, reduced motion, sample tab restoration and every tour preview. Verify all installation links point to [Tab Scoot on the Chrome Web Store](https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm).
 
 After publishing through GitHub Pages, check the homepage, guide and policy at the custom domain.
