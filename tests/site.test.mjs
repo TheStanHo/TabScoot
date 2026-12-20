@@ -4,6 +4,7 @@ import { chromium } from "playwright-core";
 import { readFile, readdir } from "node:fs/promises";
 
 const base = "https://tabscoot.test/";
+const homeTitle = "Tab Scoot – Free Chrome Tab Manager & Session Saver";
 const guide = "guides/how-to-save-chrome-tabs/";
 const pages = new Map([
   ["", /Chrome tab manager/i],
@@ -106,6 +107,39 @@ test("Social cards keep their brand, rider and headline in square and wide centr
   }
 });
 
+test("Search snippets keep the homepage introduction and omit action labels without JavaScript", async t => {
+  const page = await visit(t, 390, "light", false);
+  assert.equal(await page.title(), homeTitle);
+  assert.equal(await page.locator(".intro .links a").count(), 2);
+  assert.match(await page.locator(".intro .links").textContent(), /Add to Chrome\s+Watch video/);
+  for (const path of pages.keys()) {
+    if (path) await page.goto(base + path);
+    const eligible = await page.locator("body").evaluate(body => {
+      const copy = body.cloneNode(true);
+      copy.querySelectorAll("div[data-nosnippet], span[data-nosnippet], section[data-nosnippet]")
+        .forEach(node => node.remove());
+      return copy.textContent;
+    });
+    assert.doesNotMatch(eligible, /Add to Chrome|Watch video|Try the interactive demo/i);
+    if (!path) assert.match(eligible, /Tab Scoot is a free Chrome tab manager/);
+  }
+});
+
+test("Every page declares the same high-resolution mascot favicon", async t => {
+  const page = await visit(t);
+  for (const path of pages.keys()) {
+    if (path) await page.goto(base + path);
+    const icon = page.locator('link[rel="icon"][type="image/png"][sizes="128x128"]');
+    assert.equal(await icon.getAttribute("href"), "/assets/promo/icon128.png");
+    assert.deepEqual(await icon.evaluate(async link => {
+      const image = new Image();
+      image.src = link.href;
+      await image.decode();
+      return [image.naturalWidth, image.naturalHeight];
+    }), [128, 128]);
+  }
+});
+
 test("Public HTML exposes search metadata, working anchors and install links without JavaScript", async t => {
   const page = await visit(t, 390, "light", false);
   const descriptions = new Set();
@@ -161,6 +195,7 @@ test("Public HTML exposes search metadata, working anchors and install links wit
       assert.equal(schema["@context"], "https://schema.org");
       assert.equal(schema["@type"], "WebSite");
       assert.equal(schema.name, "Tab Scoot");
+      assert.equal(schema.alternateName, "TabScoot");
       assert.equal(schema.url, origin);
     }
   }
@@ -202,7 +237,7 @@ for (const width of [320, 390, 821, 1280]) {
 for (const width of [320, 390, 821, 1280]) {
   test("Release notes, keyboard help, privacy and installation links at " + width + "px", async t => {
     const page = await visit(t, width);
-    assert.match(await page.title(), /save, search and restore/i);
+    assert.equal(await page.title(), homeTitle);
     assert.match(await page.locator("#updates").innerText(), /1\.2\.0/);
     if (width > 820) {
       await page.getByRole("link", { name: "What’s new" }).click();
