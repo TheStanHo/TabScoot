@@ -238,7 +238,7 @@ for (const width of [320, 390, 821, 1280]) {
   test("Release notes, keyboard help, privacy and installation links at " + width + "px", async t => {
     const page = await visit(t, width);
     assert.equal(await page.title(), homeTitle);
-    assert.match(await page.locator("#updates").innerText(), /1\.2\.0/);
+    assert.match(await page.locator("#updates").innerText(), /1\.3\.0.*Pin favourite groups.*seven accent colours/s);
     if (width > 820) {
       await page.getByRole("link", { name: "What’s new" }).click();
       assert.equal(page.url(), base + "#updates");
@@ -260,6 +260,7 @@ for (const width of [320, 390, 821, 1280]) {
     assert(await restoration.isVisible(), "Missing multi-window restoration disclosure");
     const disclosure = await restoration.innerText();
     assert.match(disclosure, /1\.2\.0/);
+    assert.match(await page.locator('article').innerText(), /1\.3\.0.*saved groups you pin.*accent colour/s);
     assert.match(disclosure, /original window identifier in chrome\.storage\.session/);
     assert.match(disclosure, /return to their original window/);
     assert.match(disclosure, /restarting Chrome clears the identifier but keeps your set-aside tabs/i);
@@ -304,6 +305,7 @@ for (const width of [320, 1280]) {
     }));
     await page.locator("#video summary").press("Enter");
     const transcript = await page.locator("#video details[open]").innerText();
+    assert.match(transcript, /pin it for quick access.*seven accent colours/s);
     assert.match(transcript, /19 tabs.*18 tabs.*Temple gardens.*17 remaining/s);
     assert.match(transcript, /Ctrl\+Shift\+K.*train.*Enter.*Train times/);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -374,7 +376,7 @@ test("All twelve tour previews load with matching descriptions and independent t
     assert((await p.locator(".steps p:visible").innerText()).includes(topic[name]));
     for (const theme of ["light", "dark"]) {
       await p.locator('[data-theme="' + theme + '"]').click();
-      assert.equal(await shot.getAttribute("src"), "assets/tour/" + name + "-" + theme + ".png?v=1.2.0");
+      assert.equal(await shot.getAttribute("src"), "assets/tour/" + name + "-" + theme + ".png?v=1.3.0");
       assert((await shot.getAttribute("alt")).includes(await button.locator("span").innerText()));
       assert.deepEqual(await shot.evaluate(async img => {
         await img.decode();

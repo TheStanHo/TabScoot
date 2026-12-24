@@ -24,7 +24,7 @@ Tests serve the checked-out files through Playwright at an isolated test origin.
 layouts, release links, keyboard help, all twelve tour images, themes, blocked storage,
 reduced motion and the 30-second Undo window. GitHub Actions runs these checks on pushes and pull requests.
 
-The 1.2.0 tour uses sample Kyoto travel pages. Capture the popup at 384 × 552 CSS pixels with
+The 1.3.0 tour uses sample Kyoto travel pages. Capture the popup at 384 × 552 CSS pixels with
 a device scale factor of 2. When replacing images, update the preview version in `index.html`,
 `site.js` and the tour test. Refresh the stylesheet and script cache keys on all pages.
 
