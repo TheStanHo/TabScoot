@@ -7,7 +7,7 @@ let previewTheme;
 
 function showPreview() {
   if (!shot) return;
-  shot.src = "assets/tour/" + selected.dataset.screen + "-" + previewTheme + ".png?v=1.2.0";
+  shot.src = "assets/tour/" + selected.dataset.screen + "-" + previewTheme + ".png?v=1.3.0";
   shot.alt = "Tab Scoot in " + previewTheme + " mode — " + selected.querySelector("span").textContent;
   for (const button of previews)
     button.setAttribute("aria-pressed", button.dataset.theme === previewTheme);

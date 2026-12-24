@@ -28,8 +28,8 @@
     <meta name="robots" content="index,follow" />
 
     <script src="theme.js?v=b11811b0"></script>
-    <link rel="stylesheet" href="styles.css?v=ec2400b7" />
-    <script defer src="site.js?v=4f4c9543"></script>
+    <link rel="stylesheet" href="styles.css?v=26e457d6" />
+    <script defer src="site.js?v=b41c281c"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -92,7 +92,7 @@
       <article>
         <h1>Tab Scoot privacy policy</h1>
 
-        <p class="meta">Last updated 19 December 2026</p>
+        <p class="meta">Last updated 24 December 2026</p>
 
         <p>
           Tab Scoot helps you organise, search, set aside and restore Chrome tabs. It processes your tab
@@ -137,7 +137,7 @@
         <p>
           <strong>Saved groups and set-aside tabs.</strong> Tab Scoot stores URLs, titles, tab positions
           and pinned status in <code>chrome.storage.local</code>, along with group names, session and
-          group identifiers and creation times. Each set-aside creates a separate session. The popup uses
+          group identifiers and creation times. From version 1.3.0, the extension also stores which saved groups you pin locally. Each set-aside creates a separate session. The popup uses
           Chrome’s local site icons to help you recognise tabs. Opening a saved group leaves it available
           until you delete it. Restoring set-aside tabs removes the restored entries from the list. If a
           restore fails partway through, the remaining entries stay available for another attempt.
@@ -160,7 +160,7 @@
         </p>
 
         <p>
-          <strong>Settings and restore progress.</strong> Tab Scoot stores your theme choice, memory
+          <strong>Settings and restore progress.</strong> Tab Scoot stores your theme choice, accent colour, memory
           saver preferences and shortcut assignments locally. Starting with version 1.0.14, an
           interrupted saved-group restore can also leave a window identifier, group identifier and retry
           position in <code>chrome.storage.session</code>. This temporary record clears when the restore
