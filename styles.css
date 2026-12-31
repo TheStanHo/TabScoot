@@ -778,8 +778,94 @@ h2.title,
   transform: rotate(5deg);
   left: -14%;
 }
+.footer-links,
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.help h1 {
+  margin-bottom: 16px;
+}
+.help > p {
+  max-width: 460px;
+}
+.topics {
+  clear: both;
+  padding: 18px 0;
+  border-block: 1px solid var(--rule);
+  font-size: 16px;
+}
+.help [id] {
+  scroll-margin-top: 24px;
+}
+.help details {
+  border-bottom: 1px solid var(--rule);
+}
+.help summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  line-height: 1.4;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+.help summary::-webkit-details-marker {
+  display: none;
+}
+.help summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-right: 2px solid var(--green);
+  border-bottom: 2px solid var(--green);
+  transform: rotate(45deg);
+  margin: 0 6px 4px;
+}
+.help details[open] summary::after {
+  transform: rotate(225deg);
+  margin-block: 4px 0;
+}
+.help summary:hover,
+.help details[open] summary {
+  color: var(--green);
+}
+.help summary:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+.help details p {
+  max-width: 65ch;
+}
+.help #contact {
+  margin-top: 48px;
+  background: var(--mint);
+  padding: clamp(20px, 4vw, 36px);
+  border-radius: 20px;
+}
+.help #contact h2 {
+  margin-top: 0;
+}
+.help #contact a {
+  display: inline-block;
+  background: var(--green);
+  color: var(--paper);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 16px;
+  text-decoration: none;
+}
+.help #contact a:hover {
+  text-decoration: underline;
+}
 footer {
   display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
   justify-content: space-between;
   align-items: center;
   padding: 32px 7%;
@@ -928,6 +1014,14 @@ footer a:hover {
   }
   .hero .cta {
     padding-inline: 16px;
+  }
+}
+@media (min-width: 821px) and (max-width: 900px) {
+  nav {
+    gap: 12px;
+  }
+  header .brand {
+    font-size: 22px;
   }
 }
 /* Anchor the artwork to the road while keeping Scoot in proportion on tablets. */

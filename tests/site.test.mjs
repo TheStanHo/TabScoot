@@ -8,9 +8,11 @@ const homeTitle = "Tab Scoot – Free Chrome Tab Manager & Session Saver";
 const guide = "guides/how-to-save-chrome-tabs/";
 const searchGuide = "guides/how-to-search-open-tabs-in-chrome/";
 const groupsGuide = "guides/how-to-reopen-saved-tab-groups-in-chrome/";
-const cards = new Map([["", "home"], [guide, "guide"], [searchGuide, "search"], [groupsGuide, "groups"], ["privacy.html", "privacy"]]);
+const support = "support/";
+const cards = new Map([["", "home"], [guide, "guide"], [searchGuide, "search"], [groupsGuide, "groups"], [support, "support"], ["privacy.html", "privacy"]]);
 const pages = new Map([
   ["", /Chrome tab manager/i],
+  [support, /Tab Scoot Help & FAQ/i],
   ["privacy.html", /privacy policy/i],
   [groupsGuide, /how to reopen saved tab groups in Chrome/i],
   [searchGuide, /how to search open tabs in Chrome/i],
@@ -25,7 +27,7 @@ const campaigns = new Map([
   [groupsGuide, "reopen_groups_guide"],
 ]);
 function storeLink(path) {
-  if (path === "privacy.html") return store;
+  if ([support, "privacy.html"].includes(path)) return store;
   assert(campaigns.has(path), "Missing campaign for " + path);
   return store + "?utm_source=tabscoot&utm_medium=website&utm_campaign=" + campaigns.get(path);
 }
@@ -45,7 +47,7 @@ async function visit(t, width = 1280, colorScheme = "light", javaScriptEnabled =
   await page.route("**/*", async route => {
     const url = new URL(route.request().url());
     const file = pageFile(url.pathname.slice(1));
-    if (url.origin + "/" !== base || !/^((assets|guides)\/[\w./-]+|[\w.-]+)$/.test(file)) {
+    if (url.origin + "/" !== base || !/^((assets|guides|support)\/[\w./-]+|[\w.-]+)$/.test(file)) {
       errors.push(url.href);
       return route.abort();
     }
@@ -78,8 +80,10 @@ test("Crawler instructions and sitemap cover every public HTML page once", async
     return Array.from(doc.querySelectorAll("urlset > url > loc"), el => el.textContent);
   }, xml);
   const files = (await readdir(".")).filter(name => name.endsWith(".html"));
-  const guides = await readdir("guides", { recursive: true });
-  files.push(...guides.filter(name => name.endsWith(".html")).map(name => "guides/" + name.replaceAll("\\", "/")));
+  for (const directory of ["guides", "support"]) {
+    const entries = await readdir(directory, { recursive: true });
+    files.push(...entries.filter(name => name.endsWith(".html")).map(name => directory + "/" + name.replaceAll("\\", "/")));
+  }
   assert.deepEqual(files.sort(), [...pages.keys()].map(pageFile).sort());
   assert.deepEqual(urls.sort(), [...pages.keys()].map(path => origin + path).sort());
 });
@@ -190,9 +194,12 @@ test("Public HTML exposes search metadata, working anchors and install links wit
     assert.equal(await page.locator("h1").count(), 1);
     assert.equal(await head.locator('meta[name="robots"][content*="noindex" i]').count(), 0);
     const links = await page.locator("a").evaluateAll(els => els.map(a => a.href));
+    const help = page.locator('footer a[href="/support/"]');
+    assert.equal(await help.innerText(), "Help & FAQ");
+    assert(await help.isVisible());
     const storeLinks = links.filter(url => url.startsWith("https://chromewebstore.google.com/"));
     assert.deepEqual(storeLinks, Array(path ? 1 : 3).fill(storeLink(path)));
-    assert.deepEqual(links.filter(url => url.includes("utm_")), path === "privacy.html" ? [] : storeLinks);
+    assert.deepEqual(links.filter(url => url.includes("utm_")), campaigns.has(path) ? storeLinks : []);
     for (const href of links.filter(url => url.startsWith(base))) {
       const { pathname, hash } = new URL(href);
       if (pathname === "/assets/video/tab-scoot.mp4") {
@@ -220,7 +227,89 @@ test("Public HTML exposes search metadata, working anchors and install links wit
   assert.equal(descriptions.size, pages.size);
 });
 
+test("Support follows What's new in the primary navigation on every page", async t => {
+  const page = await visit(t, 821, "light", false);
+  for (const path of pages.keys()) {
+    await page.goto(base + path);
+    const nav = page.locator('header nav[aria-label="Primary"]');
+    const links = nav.locator("a:not(.cta)");
+    assert.deepEqual(await links.allTextContents(), ["Demo", "Features", "What’s new", "Support", "Privacy"], path);
+    const help = nav.getByRole("link", { name: "Support", exact: true });
+    assert.equal(await help.getAttribute("href"), "/support/");
+    assert.equal(await help.getAttribute("aria-current"), path === support ? "page" : null);
+    await links.nth(2).press("Tab");
+    assert(await help.evaluate(a => a === document.activeElement));
+    await help.press("Tab");
+    assert(await links.last().evaluate(a => a === document.activeElement));
+    const brand = await page.locator("header .brand").boundingBox();
+    assert(brand.x + brand.width + 8 <= (await nav.boundingBox()).x, path);
+    assert(await links.evaluateAll(items => items.every(a => a.getClientRects().length && a.offsetHeight <= 28)), path);
+    await page.setViewportSize({ width: 820, height: 850 });
+    assert(await nav.locator('a[href="/support/"]').isHidden());
+    assert(await page.locator('footer a[href="/support/"]').isVisible());
+    await page.setViewportSize({ width: 821, height: 850 });
+  }
+});
+
+test("Support answers and contact work without JavaScript", async t => {
+  const page = await visit(t, 320, "light", false);
+  await page.locator('footer a[href="/support/"]').click();
+  await page.waitForURL(base + support);
+  const questions = page.locator("main details");
+  assert.equal(await questions.count(), 10);
+  for (const item of await questions.all()) {
+    const summary = item.locator("summary");
+    assert(await summary.innerText());
+    assert(!(await item.locator("p").first().isVisible()));
+    await summary.press("Enter");
+    assert(await item.locator("p").first().isVisible());
+  }
+  const text = (await page.locator("main").innerText()).replace(/\s+/g, " ");
+  for (const phrase of ["Sessions → History", "Keep tabs playing audio open", "Edit shortcuts",
+    "chrome://extensions/shortcuts", "original Chrome window", "Skip Duplicates", "30 seconds",
+    "unsaved edits", "every five minutes", "Incognito", "Uninstalling", "Leave out private tab titles"]) {
+    assert(text.includes(phrase), phrase);
+  }
+  for (const path of [guide, searchGuide, groupsGuide, "privacy.html", "#demo"]) {
+    assert(await page.locator('main a[href="/' + path + '"]').isVisible(), path);
+  }
+  assert.equal(await page.locator("#contact a").getAttribute("href"),
+    "mailto:hello@stanho.dev?subject=Tab%20Scoot%20support");
+  assert.equal(await page.locator("form, iframe").count(), 0);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+
 for (const width of [320, 390, 821, 1280]) {
+  test("Navigate Help & FAQ with a keyboard at " + width + "px", async t => {
+    const page = await visit(t, width);
+    const entry = width <= 820 ? "footer" : "header";
+    await page.locator(entry + ' a[href="/support/"]').press("Enter");
+    await page.waitForURL(base + support);
+    await page.locator("#mode").click();
+    await page.locator("html.night").waitFor();
+    for (const id of ["start", "restore", "settings", "contact"]) {
+      await page.locator('.topics a[href="#' + id + '"]').press("Enter");
+      await page.waitForURL(base + support + "#" + id);
+      await page.keyboard.press("Tab");
+      if (id === "contact") {
+        assert(await page.locator("#contact a:focus").evaluate(el => el.offsetHeight >= 44));
+        continue;
+      }
+      const summary = page.locator("#" + id + " + details summary");
+      assert(await summary.evaluate(el => el === document.activeElement &&
+        getComputedStyle(el).outlineStyle !== "none" && el.offsetHeight >= 44));
+      await page.keyboard.press("Space");
+      assert(await summary.evaluate(el => el.parentElement.open));
+      await page.keyboard.press("Enter");
+      assert(await summary.evaluate(el => !el.parentElement.open));
+    }
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator(".back").click();
+    await page.waitForURL(base);
+    await page.locator("html.night").waitFor();
+  });
+
+
   test("Reopen Chrome and Tab Scoot groups at " + width + "px", async t => {
     const page = await visit(t, width);
     const link = page.locator('#features a[href="/' + groupsGuide + '"]');

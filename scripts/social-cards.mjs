@@ -7,6 +7,7 @@ const cards = {
   guide: ["Save Chrome tabs", "for later"],
   search: ["Search open tabs", "in Chrome"],
   groups: ["Reopen saved", "tab groups"],
+  support: ["Help &amp; FAQ", "for Tab Scoot"],
   privacy: ["Your tabs stay", "on your device."],
 };
 const rider = (await readFile("assets/scoot.svg")).toString("base64");
