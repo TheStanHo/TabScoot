@@ -18,6 +18,17 @@ const pages = new Map([
 ]);
 const pageFile = path => !path || path.endsWith("/") ? path + "index.html" : path;
 const store = "https://chromewebstore.google.com/detail/tab-scoot/dogcmijabanficaningapbahnikikemm";
+const campaigns = new Map([
+  ["", "homepage"],
+  [guide, "save_tabs_guide"],
+  [searchGuide, "search_tabs_guide"],
+  [groupsGuide, "reopen_groups_guide"],
+]);
+function storeLink(path) {
+  if (path === "privacy.html") return store;
+  assert(campaigns.has(path), "Missing campaign for " + path);
+  return store + "?utm_source=tabscoot&utm_medium=website&utm_campaign=" + campaigns.get(path);
+}
 let browser;
 before(async () => {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
@@ -179,7 +190,9 @@ test("Public HTML exposes search metadata, working anchors and install links wit
     assert.equal(await page.locator("h1").count(), 1);
     assert.equal(await head.locator('meta[name="robots"][content*="noindex" i]').count(), 0);
     const links = await page.locator("a").evaluateAll(els => els.map(a => a.href));
-    assert(links.includes(store));
+    const storeLinks = links.filter(url => url.startsWith("https://chromewebstore.google.com/"));
+    assert.deepEqual(storeLinks, Array(path ? 1 : 3).fill(storeLink(path)));
+    assert.deepEqual(links.filter(url => url.includes("utm_")), path === "privacy.html" ? [] : storeLinks);
     for (const href of links.filter(url => url.startsWith(base))) {
       const { pathname, hash } = new URL(href);
       if (pathname === "/assets/video/tab-scoot.mp4") {
@@ -304,7 +317,7 @@ for (const width of [320, 390, 821, 1280]) {
     for (const phrase of ["Ctrl + Shift + D", "Command + Shift + D", "tab group", "Save as group", "History", "restart"]) {
       assert(copy.includes(phrase), phrase);
     }
-    assert.equal(await page.locator("a.cta").getAttribute("href"), store);
+    assert.equal(await page.locator("a.cta").getAttribute("href"), storeLink(guide));
     await page.locator("#mode").click();
     await page.locator("html.night").waitFor();
     const preview = article.locator("figure img");
@@ -343,7 +356,7 @@ for (const width of [320, 390, 821, 1280]) {
       }
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       const links = await page.locator("a.cta").evaluateAll(els => els.map(a => a.href));
-      assert.deepEqual(links, Array(path ? 1 : 3).fill(store));
+      assert.deepEqual(links, Array(path ? 1 : 3).fill(storeLink(path)));
     }
     assert.match(await page.locator("article").innerText(), /30 seconds/);
     const restoration = page.locator("article p").filter({ hasText: "Restoring tabs across windows" });
