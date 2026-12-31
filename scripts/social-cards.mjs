@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 const cards = {
   home: ["Clear your tabs.", "Keep your place."],
   guide: ["Save Chrome tabs", "for later"],
+  search: ["Search open tabs", "in Chrome"],
   privacy: ["Your tabs stay", "on your device."],
 };
 const rider = (await readFile("assets/scoot.svg")).toString("base64");

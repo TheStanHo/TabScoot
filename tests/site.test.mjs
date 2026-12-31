@@ -6,9 +6,11 @@ import { readFile, readdir } from "node:fs/promises";
 const base = "https://tabscoot.test/";
 const homeTitle = "Tab Scoot – Free Chrome Tab Manager & Session Saver";
 const guide = "guides/how-to-save-chrome-tabs/";
+const searchGuide = "guides/how-to-search-open-tabs-in-chrome/";
 const pages = new Map([
   ["", /Chrome tab manager/i],
   ["privacy.html", /privacy policy/i],
+  [searchGuide, /how to search open tabs in Chrome/i],
   [guide, /how to save Chrome tabs for later/i],
 ]);
 const pageFile = path => !path || path.endsWith("/") ? path + "index.html" : path;
@@ -70,7 +72,7 @@ test("Crawler instructions and sitemap cover every public HTML page once", async
 
 test("Social cards keep their brand, rider and headline in square and wide centre crops", async t => {
   const page = await visit(t);
-  for (const id of ["home", "guide", "privacy"]) {
+  for (const id of ["home", "guide", "search", "privacy"]) {
     const file = "assets/promo/social-" + id + ".png";
     const bytes = await readFile(file);
     assert(bytes.length < 250_000, file + " exceeds the preview size budget");
@@ -159,7 +161,7 @@ test("Public HTML exposes search metadata, working anchors and install links wit
     assert.match(await meta("og:title"), /Tab Scoot/);
     const image = new URL(await meta("og:image"));
     assert.equal(image.href, origin + "assets/promo/social-" +
-      (path === guide ? "guide" : path ? "privacy" : "home") + ".png");
+      (path === searchGuide ? "search" : path === guide ? "guide" : path ? "privacy" : "home") + ".png");
     assert.equal(await meta("og:image:type"), "image/png");
     for (const key of ["title", "description", "image", "image:alt"]) {
       const field = head.locator(`meta[name="twitter:${key}"]`);
@@ -203,6 +205,44 @@ test("Public HTML exposes search metadata, working anchors and install links wit
 });
 
 for (const width of [320, 390, 821, 1280]) {
+  test("Find open, closed and saved tabs from the search guide at " + width + "px", async t => {
+    const page = await visit(t, width);
+    await page.locator('#features a[href="/' + searchGuide + '"]').press("Enter");
+    await page.waitForURL(base + searchGuide);
+    const article = page.locator("article");
+    const copy = (await article.innerText()).replaceAll("\u00a0", " ");
+    for (const phrase of ["Ctrl + Shift + A", "Command + Shift + A", "@tabs", "Ctrl + Shift + T",
+      "Command + Shift + T", "current window", "Switch to tab", "Open group", "Restore", "yesterday",
+      "Ctrl + Shift + K", "Command + Shift + K"]) {
+      assert(copy.includes(phrase), phrase);
+    }
+    for (const id of ["open", "closed", "saved"]) {
+      await article.locator('.choices a[href="#' + id + '"]').press("Enter");
+      await page.waitForURL(base + searchGuide + "#" + id);
+    }
+    const captures = article.locator("figure img");
+    assert.equal(await captures.count(), 2);
+    for (const [i, name] of ["chrome-tab-search", "tab-scoot-search"].entries()) {
+      const img = captures.nth(i);
+      assert.equal(await img.getAttribute("src"), "/assets/guides/" + name + ".png");
+      await img.scrollIntoViewIfNeeded();
+      assert(await img.evaluate(async el => {
+        await el.decode();
+        return el.naturalWidth === Number(el.getAttribute("width")) &&
+          el.naturalHeight === Number(el.getAttribute("height")) &&
+          el.alt.includes("Project") && el.nextElementSibling.textContent.trim().length > 0;
+      }));
+    }
+    await page.locator("#mode").click();
+    await page.locator("html.night").waitFor();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await article.locator('a[href="/' + guide + '"]').click();
+    await page.waitForURL(base + guide);
+    await page.locator('article a[href="/' + searchGuide + '"]').click();
+    await page.waitForURL(base + searchGuide);
+    await page.locator("html.night").waitFor();
+  });
+
   test("Read the saving guide and return to the working demo at " + width + "px", async t => {
     const page = await visit(t, width);
     const link = page.locator('#demo a[href="/' + guide + '"]');
