@@ -7,9 +7,12 @@ const base = "https://tabscoot.test/";
 const homeTitle = "Tab Scoot – Free Chrome Tab Manager & Session Saver";
 const guide = "guides/how-to-save-chrome-tabs/";
 const searchGuide = "guides/how-to-search-open-tabs-in-chrome/";
+const groupsGuide = "guides/how-to-reopen-saved-tab-groups-in-chrome/";
+const cards = new Map([["", "home"], [guide, "guide"], [searchGuide, "search"], [groupsGuide, "groups"], ["privacy.html", "privacy"]]);
 const pages = new Map([
   ["", /Chrome tab manager/i],
   ["privacy.html", /privacy policy/i],
+  [groupsGuide, /how to reopen saved tab groups in Chrome/i],
   [searchGuide, /how to search open tabs in Chrome/i],
   [guide, /how to save Chrome tabs for later/i],
 ]);
@@ -72,7 +75,7 @@ test("Crawler instructions and sitemap cover every public HTML page once", async
 
 test("Social cards keep their brand, rider and headline in square and wide centre crops", async t => {
   const page = await visit(t);
-  for (const id of ["home", "guide", "search", "privacy"]) {
+  for (const id of cards.values()) {
     const file = "assets/promo/social-" + id + ".png";
     const bytes = await readFile(file);
     assert(bytes.length < 250_000, file + " exceeds the preview size budget");
@@ -161,7 +164,7 @@ test("Public HTML exposes search metadata, working anchors and install links wit
     assert.match(await meta("og:title"), /Tab Scoot/);
     const image = new URL(await meta("og:image"));
     assert.equal(image.href, origin + "assets/promo/social-" +
-      (path === searchGuide ? "search" : path === guide ? "guide" : path ? "privacy" : "home") + ".png");
+      cards.get(path) + ".png");
     assert.equal(await meta("og:image:type"), "image/png");
     for (const key of ["title", "description", "image", "image:alt"]) {
       const field = head.locator(`meta[name="twitter:${key}"]`);
@@ -205,6 +208,53 @@ test("Public HTML exposes search metadata, working anchors and install links wit
 });
 
 for (const width of [320, 390, 821, 1280]) {
+  test("Reopen Chrome and Tab Scoot groups at " + width + "px", async t => {
+    const page = await visit(t, width);
+    const link = page.locator('#features a[href="/' + groupsGuide + '"]');
+    assert(await link.isVisible());
+    await link.press("Enter");
+    await page.waitForURL(base + groupsGuide);
+    const article = page.locator("article");
+    const copy = (await article.innerText()).replace(/\s+/g, " ");
+    for (const phrase of ["How to reopen saved tab groups in Chrome", "Ctrl + Shift + B", "Command + Shift + B",
+      "Show tab groups in bookmarks bar", "Close group", "Ungroup", "Delete group",
+      "doesn’t import groups", "Open All opens three new tabs", "Skip Duplicates opens just",
+      "Focus Existing opens those same two pages", "exact web addresses in the current window"]) {
+      assert(copy.includes(phrase), phrase);
+    }
+    for (const id of ["chrome", "missing", "scoot"]) {
+      await article.locator('.choices a[href="#' + id + '"]').press("Enter");
+      await page.waitForURL(base + groupsGuide + "#" + id);
+    }
+    const images = article.locator("figure img");
+    assert.equal(await images.count(), 3);
+    for (const [i, file] of ["chrome-group-settings", "product-launch-group", "group-restore-options"].entries()) {
+      const img = images.nth(i);
+      await img.scrollIntoViewIfNeeded();
+      assert.equal(await img.getAttribute("src"), "/assets/guides/" + file + ".png");
+      assert(await img.evaluate(async el => {
+        await el.decode();
+        const rect = el.getBoundingClientRect();
+        return rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth &&
+          el.naturalWidth === Number(el.getAttribute("width")) &&
+          el.naturalHeight === Number(el.getAttribute("height")) &&
+          el.alt.trim() && !!el.closest("figure").querySelector("figcaption")?.textContent.trim();
+      }), file);
+    }
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator("#mode").click();
+    await page.locator("html.night").waitFor();
+    await article.locator('a[href="/' + guide + '#groups"]').click();
+    await page.waitForURL(base + guide + "#groups");
+    await page.locator('article a[href="/' + groupsGuide + '"]').click();
+    await page.waitForURL(base + groupsGuide);
+    await article.locator('a[href="/' + searchGuide + '"]').click();
+    await page.waitForURL(base + searchGuide);
+    await page.locator('article a[href="/' + groupsGuide + '#duplicates"]').click();
+    await page.waitForURL(base + groupsGuide + "#duplicates");
+    await page.locator("html.night").waitFor();
+  });
+
   test("Find open, closed and saved tabs from the search guide at " + width + "px", async t => {
     const page = await visit(t, width);
     await page.locator('#features a[href="/' + searchGuide + '"]').press("Enter");

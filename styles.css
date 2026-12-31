@@ -722,6 +722,14 @@ h2.title,
   width: 48px;
   margin-bottom: 12px;
 }
+.guide-links {
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+}
+.guide-links .guide-link {
+  margin-top: 0;
+}
 .guide-link {
   display: inline-block;
   margin-top: 32px;
@@ -849,6 +857,11 @@ footer a:hover {
   width: min(100%, 340px);
   margin: 0 auto 24px;
 }
+.guide figure.wide {
+  float: none;
+  width: min(100%, 534px);
+  margin-inline: auto;
+}
 .guide figure img {
   display: block;
   width: 100%;
@@ -867,7 +880,7 @@ footer a:hover {
     width: 40%;
     margin-left: 36px;
   }
-  .guide #questions {
+  .guide h2 {
     clear: both;
   }
 }
